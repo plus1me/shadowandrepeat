@@ -21,7 +21,11 @@
       "package": "com.nochmal.vergissmeinnicht"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "name": "Shadow & Repeat",
+      "shortName": "Shadow",
+      "themeColor": "#0B1220",
+      "backgroundColor": "#0B1220"
     },
     "splash": {
       "image": "./assets/splash-icon.png",

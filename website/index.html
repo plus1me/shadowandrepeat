@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Shadow &amp; Repeat – Learn German words you won't forget</title>
+  <meta name="description" content="Listen, shadow and repeat German words at the right moment. Spaced repetition based on the Ebbinghaus forgetting curve. Free on the web, iPhone and Android." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0B1220" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body class="home">
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="Shadow &amp; Repeat home"><img src="images/logo.svg" alt="" />Shadow <span class="amp">&amp;</span> Repeat</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">&#9776;</button>
+    <nav class="nav-links">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="app/" class="btn">Try the app</a>
+    </nav>
+  </div>
+</header>
+<main class="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <svg class="bg-curve" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 C120 250 200 300 300 320 L300 110 C380 260 470 300 560 310 L560 150 C660 270 760 295 860 300 L860 190 C980 270 1100 288 1200 290 L1200 225 C1300 270 1380 282 1440 284" stroke="#F5B83D" stroke-opacity=".22" stroke-width="2" fill="none"/>
+    <path d="M0 60 C200 330 520 370 1440 385" stroke="#94A0B8" stroke-opacity=".14" stroke-width="2" stroke-dasharray="6 8" fill="none"/>
+  </svg>
+  <span class="chip der" aria-hidden="true">der</span>
+  <span class="chip die" aria-hidden="true">die</span>
+  <span class="chip das" aria-hidden="true">das</span>
+
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Spaced repetition for German</span>
+      <h1>Hear it. Say it.<span class="hl">Never forget it.</span></h1>
+      <p class="hero-sub">Shadow &amp; Repeat brings every word back just before you'd forget it. Listen to real sentences, repeat them out loud, and pick <b style="color:var(--der)">der</b>, <b style="color:var(--die)">die</b> or <b style="color:var(--das)">das</b> until it sticks.</p>
+      <div class="hero-actions">
+        <a href="app/" class="btn btn-primary btn-lg">Try the app – free</a>
+        <a href="how-it-works.html" class="btn btn-quiet">How it works</a>
+      </div>
+      <p class="hero-note">Works in your browser. No account, no download. Coming to iPhone and Android.</p>
+    </div>
+
+    <div class="phone" role="img" aria-label="App preview: choosing the article for Katze">
+      <div class="ph-top"><span>Review</span><span>5 of 12</span></div>
+      <div class="ph-bar"><i></i></div>
+      <div class="ph-card">
+        <div class="ph-word">Katze</div>
+        <div class="ph-en">cat</div>
+        <div class="ph-sent">
+          <span class="ph-play"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.8v10.4L12 7z" fill="#0B1220"/></svg></span>
+          <span><b>Die Katze schläft auf dem Sofa.</b><small>Example sentence voice</small></span>
+        </div>
+      </div>
+      <div class="ph-articles">
+        <div class="ph-art der">der</div>
+        <div class="ph-art die">die ✓</div>
+        <div class="ph-art das">das</div>
+      </div>
+      <div class="ph-none">No article · adjective / adverb</div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <span>© 2027 Shadow &amp; Repeat</span>
+  <a href="how-it-works.html">How it works</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="app/">Open the app</a>
+</footer>
+</body>
+</html>

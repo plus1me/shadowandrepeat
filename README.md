@@ -3,7 +3,8 @@
 German vocabulary app built on the Ebbinghaus forgetting curve: one codebase for
 **iPhone, Android and the web** (React Native + Expo).
 
-- App source and full instructions: [`webapp/`](webapp/README.md)
+- `website/`: the pages at the top of the site (home, how it works, privacy). Plain HTML and CSS, edit directly.
+- `webapp/`: the app (see [`webapp/README.md`](webapp/README.md)). On the website it is served at `/app/`.
 - Website: published automatically to **GitHub Pages** at
   `https://<your-github-username>.github.io/shadowandrepeat/` on every push to `main`
   (see `.github/workflows/deploy-web.yml`).
