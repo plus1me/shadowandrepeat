@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { t as tr } from './src/i18n';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
@@ -8,6 +9,7 @@ import ReviewScreen from './src/screens/ReviewScreen';
 import RoutineSessionScreen from './src/screens/RoutineSessionScreen';
 import TodayScreen from './src/screens/TodayScreen';
 import WordsScreen from './src/screens/WordsScreen';
+import SettingsScreen from './src/screens/SettingsScreen';
 import { DialogHost } from './src/dialogs';
 import { isDue } from './src/scheduler';
 import { StoreProvider, Tab, useStore } from './src/store';
@@ -62,7 +64,7 @@ function Shell() {
                   </View>
                 )}
               </View>
-              <Text style={[st.tabLabel, { color, fontWeight: selected ? '600' : '500' }]}>{t.label}</Text>
+              <Text style={[st.tabLabel, { color, fontWeight: selected ? '600' : '500' }]}>{tr(t.label)}</Text>
             </Pressable>
           );
         })}
@@ -70,6 +72,18 @@ function Shell() {
       {activeSession && <RoutineSessionScreen session={activeSession} onClose={() => openSession(null)} />}
     </SafeAreaView>
   );
+}
+
+/** Re-renders every screen in the new language when it changes in Settings. */
+function LocalizedShell() {
+  const { lang } = useStore();
+  return <Shell key={lang} />;
+}
+
+/** Settings lives outside the re-rendered screens, so it stays open while you switch language. */
+function SettingsHost() {
+  const { settingsOpen, openSettings } = useStore();
+  return settingsOpen ? <SettingsScreen onClose={() => openSettings(false)} /> : null;
 }
 
 export default function App() {
@@ -80,9 +94,10 @@ export default function App() {
         {/* On phones this fills the screen; on a wide browser window the app sits in a centred column. */}
         <View style={st.page}>
           <View style={st.column}>
-            <Shell />
+            <LocalizedShell />
           </View>
         </View>
+        <SettingsHost />
         <DialogHost />
       </StoreProvider>
     </SafeAreaProvider>

@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { t, tn } from '../i18n';
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { initialWindowMetrics, SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -59,7 +60,7 @@ function Session({ session, onClose }: { session: SessionKey; onClose: () => voi
 
   const header = (
     <View style={[st.topBar, { paddingTop: insets.top, paddingLeft: insets.left + 8, paddingRight: insets.right + 8 }]}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={close} hitSlop={8} style={st.closeBtn}>
+      <Pressable accessibilityRole="button" accessibilityLabel={t('Close')} onPress={close} hitSlop={8} style={st.closeBtn}>
         <Ionicons name="close" size={26} color={C.ink} />
       </Pressable>
       <View style={st.titleWrap}>
@@ -80,11 +81,11 @@ function Session({ session, onClose }: { session: SessionKey; onClose: () => voi
         {header}
         <View style={[st.center, side]}>
           <Logo size={64} />
-          <Text style={st.bigTitle}>No words to repeat yet</Text>
-          <Text style={st.centerText}>The routine repeats your remember list, or the words you're learning. Star some words or learn a few, then come back.</Text>
+          <Text style={st.bigTitle}>{t('No words to repeat yet')}</Text>
+          <Text style={st.centerText}>{t("The routine repeats your remember list, or the words you're learning. Star some words or learn a few, then come back.")}</Text>
           <View style={{ alignSelf: 'stretch' }}>
             <PrimaryButton
-              title="Go to Learn"
+              title={t('Go to Learn')}
               onPress={() => {
                 close();
                 setTab('learn');
@@ -106,11 +107,11 @@ function Session({ session, onClose }: { session: SessionKey; onClose: () => voi
           </View>
           <Text style={st.bigTitle}>{info.german} geschafft!</Text>
           <Text style={st.centerText}>
-            {list.length} word{list.length === 1 ? '' : 's'} × {info.reps} = {list.length * info.reps} repetitions.
-            {session === 'evening' ? ' Sleep well — your brain keeps practising overnight.' : ''}
+            {tn(list.length, '{n} word × {reps} = {total} repetitions.', '{n} words × {reps} = {total} repetitions.', { reps: info.reps, total: list.length * info.reps })}
+            {session === 'evening' ? ` ${t('Sleep well — your brain keeps practising overnight.')}` : ''}
           </Text>
           <View style={{ alignSelf: 'stretch' }}>
-            <PrimaryButton title="Done" onPress={close} />
+            <PrimaryButton title={t('Done')} onPress={close} />
           </View>
         </View>
       </View>
@@ -144,9 +145,9 @@ function Session({ session, onClose }: { session: SessionKey; onClose: () => voi
 
         <View style={{ gap: 12, alignItems: 'center' }}>
           <Text style={st.instruction}>
-            {doneWithWord ? 'Gut gemacht!' : word.example.trim() ? 'Listen to the sentence, then say it out loud.' : 'Listen, then say it out loud.'}
+            {doneWithWord ? 'Gut gemacht!' : word.example.trim() ? t('Listen to the sentence, then say it out loud.') : t('Listen, then say it out loud.')}
           </Text>
-          <View style={st.dots} accessible accessibilityLabel={`${count} of ${info.reps} repetitions`}>
+          <View style={st.dots} accessible accessibilityLabel={t('{i} of {n} repetitions', { i: count, n: info.reps })}>
             {Array.from({ length: info.reps }, (_, i) => (
               <View key={i} style={[st.dot, i < count && st.dotOn]} />
             ))}
@@ -157,22 +158,22 @@ function Session({ session, onClose }: { session: SessionKey; onClose: () => voi
 
       <View style={[st.bottomBar, side, { paddingBottom: Math.max(insets.bottom, 12) }]}>
         {doneWithWord ? (
-          <PrimaryButton title={isLast ? 'Finish session' : 'Next word'} icon={isLast ? 'checkmark' : 'arrow-forward'} onPress={next} />
+          <PrimaryButton title={isLast ? t('Finish session') : t('Next word')} icon={isLast ? 'checkmark' : 'arrow-forward'} onPress={next} />
         ) : (
           <>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`Hear and repeat, ${count} of ${info.reps}`}
+              accessibilityLabel={t('Hear and repeat, {i} of {n}', { i: count, n: info.reps })}
               onPress={repeat}
               style={({ pressed }) => [st.repeatBtn, pressed && { opacity: 0.85 }]}
             >
               <Ionicons name="repeat" size={22} color={C.onAccent} />
               <Text style={st.repeatText}>
-                Hear & repeat · {count + 1}/{info.reps}
+                {t('Hear & repeat')} · {count + 1}/{info.reps}
               </Text>
             </Pressable>
             <Pressable accessibilityRole="button" onPress={next} style={st.skip}>
-              <Text style={st.skipText}>{isLast ? 'Skip & finish' : 'Skip word'}</Text>
+              <Text style={st.skipText}>{isLast ? t('Skip & finish') : t('Skip word')}</Text>
             </Pressable>
           </>
         )}

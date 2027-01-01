@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { applyLang, getLang, isLang, Lang } from './i18n';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { configurePlayback, deleteRecording, initRecordings } from './audio';
 import { buildBackup, parseBackup, restoreRecordings } from './backup';
@@ -9,6 +10,7 @@ import { applyGrade, applyPractice, Grade, introduce, isNew, reset, Word } from 
 import { seedWords } from './seed';
 
 const STORAGE_KEY = 'vergissmeinnicht/v1';
+const LANG_KEY = 'shadowandrepeat/lang';
 
 export type Tab = 'today' | 'learn' | 'review' | 'words' | 'progress';
 
@@ -63,6 +65,12 @@ interface Store {
   resetAll: () => void;
   /** Saves everything (words, lists, progress, routine, recordings) as one backup file. */
   exportBackup: () => Promise<{ words: number; recordings: number }>;
+  /** App language (English, Deutsch, Türkçe). */
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  /** Settings screen. */
+  settingsOpen: boolean;
+  openSettings: (open: boolean) => void;
   /** Lets the user pick a backup file and replaces everything with it. Null if they cancel. */
   importBackup: () => Promise<{ words: number; recordings: number } | null>;
 }
@@ -99,13 +107,23 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [routine, setRoutine] = useState<RoutineState>(defaultRoutine);
   const [deletedIds, setDeletedIds] = useState<string[]>([]);
   const [activeSession, setActiveSession] = useState<SessionKey | null>(null);
+  const [lang, setLangState] = useState<Lang>(getLang());
+  const [settingsOpen, openSettings] = useState(false);
   // Re-render once a minute so "due" counts stay fresh while the app is open.
   const [, setTick] = useState(0);
 
   useEffect(() => {
     configurePlayback();
     // Load recordings first (instant on the phone; reads the browser database on the web).
-    initRecordings()
+    AsyncStorage.getItem(LANG_KEY)
+      .then((saved) => {
+        if (isLang(saved)) {
+          applyLang(saved);
+          setLangState(saved);
+        }
+      })
+      .catch(() => {})
+      .then(() => initRecordings())
       .then(() => AsyncStorage.getItem(STORAGE_KEY))
       .then((raw) => {
         if (raw) applySaved(JSON.parse(raw) as Partial<Saved>);
@@ -246,6 +264,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setWords((ws) => ws.map(reset));
         setClockOffset(0);
       },
+      lang,
+      setLang: (l) => {
+        applyLang(l);
+        setLangState(l);
+        AsyncStorage.setItem(LANG_KEY, l).catch(() => {});
+        // Reminder texts are written when they are scheduled, so schedule them again in the new language.
+        if (routine.remindersOn) scheduleRoutineReminders(true, routine.times);
+      },
+      settingsOpen,
+      openSettings,
       exportBackup: async () => {
         const b = await buildBackup({ words, clockOffset, routine, deletedIds });
         const date = new Date().toISOString().slice(0, 10);
@@ -267,7 +295,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         return { words: b.data.words.length, recordings };
       },
     }),
-    [ready, words, clockOffset, now, tab, update, routine, activeSession, deletedIds],
+    [ready, words, clockOffset, now, tab, update, routine, activeSession, deletedIds, lang, settingsOpen],
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

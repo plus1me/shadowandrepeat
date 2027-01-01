@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { t, tn } from '../i18n';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { saySentence } from '../audio';
@@ -45,22 +46,22 @@ export default function ReviewScreen() {
   if (!word) {
     const nextDue = learned.length ? Math.min(...learned.map((w) => w.dueDate ?? Infinity)) : undefined;
     const parts: string[] = [];
-    if (reviewed > 0) parts.push(`You reviewed ${reviewed} word${reviewed === 1 ? '' : 's'}.`);
-    if (practiced.length > 0) parts.push(`You practised ${practiced.length} word${practiced.length === 1 ? '' : 's'}.`);
+    if (reviewed > 0) parts.push(tn(reviewed, 'You reviewed {n} word.', 'You reviewed {n} words.'));
+    if (practiced.length > 0) parts.push(tn(practiced.length, 'You practised {n} word.', 'You practised {n} words.'));
     parts.push(
       nextDue !== undefined && isFinite(nextDue)
-        ? `Next review ${relative(nextDue, now)}.`
-        : "Learn a few words and they'll show up here right before you'd forget them.",
+        ? t('Next review {time}.', { time: relative(nextDue, now) })
+        : t("Learn a few words and they'll show up here right before you'd forget them."),
     );
     return (
       <View style={st.empty}>
         <Logo size={64} />
-        <Text style={st.emptyTitle}>{practicePool.length ? 'All caught up' : 'Nothing to review yet'}</Text>
+        <Text style={st.emptyTitle}>{practicePool.length ? t('All caught up') : t('Nothing to review yet')}</Text>
         <Text style={st.emptyText}>{parts.join(' ')}</Text>
         <View style={{ alignSelf: 'stretch', marginTop: 8, gap: 8 }}>
           {practicePool.length > 0 && (
             <PrimaryButton
-              title={practiced.length ? 'Practise again' : usingList ? 'Practise my remember list' : 'Practise anyway'}
+              title={practiced.length ? t('Practise again') : usingList ? t('Practise my remember list') : t('Practise anyway')}
               icon="refresh"
               onPress={() => {
                 setPracticed([]);
@@ -69,7 +70,7 @@ export default function ReviewScreen() {
             />
           )}
           <PrimaryButton
-            title="Learn new words"
+            title={t('Learn new words')}
             fill={practicePool.length ? C.white : C.blue}
             color={practicePool.length ? C.ink : C.onAccent}
             onPress={() => setTab('learn')}
@@ -107,9 +108,9 @@ export default function ReviewScreen() {
 
   // "Comes back in …" line under Next.
   const comeBack = (() => {
-    if (!correct) return 'Comes back in 10 minutes';
-    if (practising) return 'Extra practice · your schedule stays the same';
-    return `Comes back in ${formatInterval(outcome(gradeFor(), word).interval)}`;
+    if (!correct) return t('Comes back in 10 minutes');
+    if (practising) return t('Extra practice · your schedule stays the same');
+    return t('Comes back {time}', { time: formatInterval(outcome(gradeFor(), word).interval, 'in') });
   })();
 
   return (
@@ -119,13 +120,13 @@ export default function ReviewScreen() {
 
         {practising && !answered && (
           <Text style={st.practiceNote}>
-            {usingList ? 'Practising your remember list' : 'Extra practice'} · nothing is due
+            {usingList ? t('Practising your remember list') : t('Extra practice')} · {t('nothing is due')}
           </Text>
         )}
 
         {!answered ? (
           <>
-            <Text style={st.kicker}>WHICH ARTICLE?</Text>
+            <Text style={st.kicker}>{t('WHICH ARTICLE?')}</Text>
             <View style={st.askCard}>
               <View style={st.slot}>
                 <Text style={st.slotText}>___</Text>
@@ -147,10 +148,10 @@ export default function ReviewScreen() {
                 {correct
                   ? 'Richtig!'
                   : word.article === 'none'
-                    ? 'Not quite — no article'
+                    ? t('Not quite — no article')
                     : choice === 'unknown'
-                      ? `It's ${word.article}`
-                      : `Not quite — it's ${word.article}`}
+                      ? t("It's {article}", { article: word.article })
+                      : t("Not quite — it's {article}", { article: word.article })}
               </Text>
             </View>
             <View style={st.card}>
@@ -164,7 +165,7 @@ export default function ReviewScreen() {
                 </Text>
               </View>
               <SentencePlayer word={word} />
-              {!correct && !!word.tip && <Text style={st.tip}>Tip: {word.tip}</Text>}
+              {!correct && !!word.tip && <Text style={st.tip}>{t('Tip:')} {word.tip}</Text>}
             </View>
           </>
         )}
@@ -180,11 +181,11 @@ export default function ReviewScreen() {
         <ArticleButton article="none" word={word} choice={choice} onPress={() => pick('none')} wide />
         {!answered ? (
           <Pressable accessibilityRole="button" onPress={() => pick('unknown')} style={st.dontKnow}>
-            <Text style={st.dontKnowText}>I don't know</Text>
+            <Text style={st.dontKnowText}>{t("I don't know")}</Text>
           </Pressable>
         ) : (
           <>
-            <PrimaryButton title="Next word" onPress={next} />
+            <PrimaryButton title={t('Next word')} onPress={next} />
             <Text style={st.comeBack}>
               {comeBack}
               {correct && !practising && (
@@ -193,7 +194,7 @@ export default function ReviewScreen() {
                   onPress={() => setHard((h) => !h)}
                   style={st.hardLink}
                 >
-                  {hard ? ' · Marked hard (undo)' : ' · Was it hard?'}
+                  {hard ? ` · ${t('Marked hard (undo)')}` : ` · ${t('Was it hard?')}`}
                 </Text>
               )}
             </Text>
@@ -217,23 +218,23 @@ function ArticleButton({
 
   let box = st.choice;
   let text = { color };
-  let label: string = wide ? 'No article' : article;
-  let a11y: string = wide ? 'No article — adjective or adverb' : article;
+  let label: string = wide ? t('No article') : article;
+  let a11y: string = wide ? t('No article — adjective or adverb') : article;
   if (answered) {
     if (isRight) {
       box = { ...st.choice, ...st.choiceRight };
       text = { color: C.teal };
-      a11y = `${article}, correct`;
+      a11y = t('{article}, correct', { article });
     } else if (isPicked) {
       box = { ...st.choice, ...st.choiceWrong };
       text = { color: C.orange };
-      a11y = `${article}, your answer, wrong`;
+      a11y = t('{article}, your answer, wrong', { article });
     } else {
       box = { ...st.choice, ...st.choiceDim };
       text = { color: C.blueSoft };
     }
     if (isRight && isPicked) label = `${label} ✓`;
-    if (isRight) a11y = `${articleLabel(article)}, correct`;
+    if (isRight) a11y = t('{article}, correct', { article: articleLabel(article) });
   }
 
   return (

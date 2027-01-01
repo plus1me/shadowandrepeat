@@ -1,4 +1,5 @@
 // Ebbinghaus-style scheduler.
+import { t, tn } from './i18n';
 //
 // Recall decays as R(t) = e^(-t/S). Each stage has an interval; the stability S
 // is chosen so recall reaches TARGET_RECALL exactly when the interval ends,
@@ -14,7 +15,9 @@ export const GENDER: Record<Article, string> = {
   der: 'masculine noun', die: 'feminine noun', das: 'neuter noun', none: 'adjective / adverb',
 };
 /** How an article is written on buttons and labels. */
-export const articleLabel = (a: Article) => (a === 'none' ? 'no article' : a);
+export const articleLabel = (a: Article) => (a === 'none' ? t('no article') : a);
+/** 'masculine noun', 'feminine noun'… in the app language. */
+export const genderLabel = (a: Article) => t(GENDER[a]);
 /** The article with a trailing space, or nothing for words without one. */
 export const articlePrefix = (w: Word) => (w.article === 'none' ? '' : `${w.article} `);
 
@@ -80,7 +83,7 @@ export const isInListen = (w: Word) => w.listen ?? !!w.exampleAudio;
 export const isLearnable = (w: Word) => isNew(w) && w.queued;
 export const fullForm = (w: Word) => `${articlePrefix(w)}${w.german}`;
 export const pluralLine = (w: Word) =>
-  w.article === 'none' ? GENDER.none : w.plural ? `Plural: ${w.plural}` : 'No plural';
+  w.article === 'none' ? t(GENDER.none) : w.plural ? t('Plural: {plural}', { plural: w.plural }) : t('No plural');
 export const isDue = (w: Word, now: number) => !isNew(w) && (w.dueDate ?? Infinity) <= now;
 
 export const stabilityFor = (interval: number) => interval / -Math.log(TARGET_RECALL);
@@ -188,20 +191,25 @@ export function check(input: string, w: Word): AnswerResult {
 
 // MARK: Formatting
 
-export function formatInterval(ms: number): string {
-  if (ms < HOUR) return `${Math.round(ms / MINUTE)} min`;
-  if (ms < DAY) return `${Math.round(ms / HOUR)} h`;
+/**
+ * "2 days", or with `form` "in 2 days" / "2 days ago". The forms are separate texts because
+ * other languages change the words (German: "2 Tage", "in 2 Tagen", "vor 2 Tagen").
+ */
+export function formatInterval(ms: number, form: 'plain' | 'in' | 'ago' = 'plain'): string {
+  const f = (one: string, other: string, n: number) =>
+    form === 'in' ? tn(n, `in ${one}`, `in ${other}`) : form === 'ago' ? tn(n, `${one} ago`, `${other} ago`) : tn(n, one, other);
+  if (ms < HOUR) return f('{n} min', '{n} min', Math.round(ms / MINUTE));
+  if (ms < DAY) return f('{n} h', '{n} h', Math.round(ms / HOUR));
   const days = Math.round(ms / DAY);
-  if (days < 14) return days === 1 ? '1 day' : `${days} days`;
-  if (days < 30) return `${Math.floor(days / 7)} weeks`;
+  if (days < 14) return f('{n} day', '{n} days', days);
+  if (days < 30) return f('{n} week', '{n} weeks', Math.floor(days / 7));
   const months = Math.round(days / 30);
-  return months === 1 ? '1 month' : `${months} months`;
+  return f('{n} month', '{n} months', months);
 }
 
 export function relative(date: number, now: number): string {
   const diff = date - now;
   const abs = Math.abs(diff);
-  if (abs < MINUTE) return 'now';
-  const text = formatInterval(abs);
-  return diff > 0 ? `in ${text}` : `${text} ago`;
+  if (abs < MINUTE) return t('now');
+  return formatInterval(abs, diff > 0 ? 'in' : 'ago');
 }

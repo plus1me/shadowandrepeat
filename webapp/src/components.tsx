@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
+import { t } from './i18n';
 import { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { hasOwnSentence, saySentence } from './audio';
-import { Article, articleLabel, formatInterval, GENDER, INTERVALS, Word } from './scheduler';
+import { Article, articleLabel, formatInterval, genderLabel, INTERVALS, Word } from './scheduler';
 import { ARTICLE_STYLE, C } from './theme';
 
 export function Logo({ size = 28 }: { size?: number }) {
@@ -62,7 +63,7 @@ export function ArticleChip({ article, showGender }: { article: Article; showGen
       <View style={[s.chip, { backgroundColor: st.tint }]}>
         <Text style={[s.chipText, { color: st.ink }]}>{articleLabel(article)}</Text>
       </View>
-      {showGender && <Text style={s.footnote}>{GENDER[article]}</Text>}
+      {showGender && <Text style={s.footnote}>{genderLabel(article)}</Text>}
     </View>
   );
 }
@@ -95,7 +96,7 @@ export function SentencePlayer({ word }: { word: Word }) {
       <View style={s.playerRow}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={hasSentence ? 'Play sentence' : 'Play word'}
+          accessibilityLabel={hasSentence ? t('Play sentence') : t('Play word')}
           onPress={() => saySentence(word)}
           style={({ pressed }) => [s.playBtn, pressed && { opacity: 0.85 }]}
         >
@@ -106,7 +107,7 @@ export function SentencePlayer({ word }: { word: Word }) {
             <View key={i} style={[s.waveBar, { height: h, backgroundColor: i < 3 ? C.blue : C.blueSoft }]} />
           ))}
         </View>
-        <Text style={s.voiceLabel}>{own ? 'your voice' : hasSentence ? 'system voice' : 'word'}</Text>
+        <Text style={s.voiceLabel}>{own ? t('your voice') : hasSentence ? t('system voice') : t('word')}</Text>
       </View>
     </View>
   );
@@ -116,7 +117,7 @@ export function TipBox({ text }: { text: string }) {
   return (
     <View style={s.tip}>
       <Text style={s.tipText}>
-        <Text style={{ fontWeight: '700' }}>Tip: </Text>
+        <Text style={{ fontWeight: '700' }}>{t('Tip:')} </Text>
         {text}
       </Text>
     </View>

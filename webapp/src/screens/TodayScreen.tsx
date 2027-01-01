@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { locale, t, tn } from '../i18n';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Alert } from '../dialogs';
@@ -9,11 +10,10 @@ import { DAY, formatInterval, HOUR, isDue, isInListen, isLearnable, isNew, relat
 import { useStore } from '../store';
 import { C } from '../theme';
 
-const DE_DATE = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'short' });
 
 /** Today: grouped layout (design B) in the dark "Focus" colours (design C). */
 export default function TodayScreen() {
-  const { words, now: getNow, setTab, clockOffset, skipAhead, resetClock, resetAll } = useStore();
+  const { words, now: getNow, setTab, clockOffset, skipAhead, resetClock, resetAll, openSettings } = useStore();
   const [menuOpen, setMenuOpen] = useState(false);
   const [listenOpen, setListenOpen] = useState(false);
   const now = getNow();
@@ -29,29 +29,32 @@ export default function TodayScreen() {
   const nextDue = learned.length ? Math.min(...learned.map((w) => w.dueDate ?? Infinity)) : Infinity;
   const dueNote =
     learned.length === 0
-      ? 'Learn a few words to start'
+      ? t('Learn a few words to start')
       : due.length > 0
-        ? `${learned.length} words learning`
-        : `next due ${relative(nextDue, now)}`;
+        ? tn(learned.length, '{n} word learning', '{n} words learning')
+        : t('next due {time}', { time: relative(nextDue, now) });
 
   const confirmReset = () =>
-    Alert.alert('Reset all progress?', 'Every word goes back to new.', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Reset', style: 'destructive', onPress: resetAll },
+    Alert.alert(t('Reset all progress?'), t('Every word goes back to new.'), [
+      { text: t('Cancel'), style: 'cancel' },
+      { text: t('Reset'), style: 'destructive', onPress: resetAll },
     ]);
 
   return (
     <ScrollView style={{ backgroundColor: C.ground }} contentContainerStyle={st.content}>
       <View style={st.header}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={st.date}>{DE_DATE.format(new Date(now)).toUpperCase()}</Text>
-          <Text style={st.title}>Today</Text>
+          <Text style={st.date}>{new Intl.DateTimeFormat(locale(), { weekday: 'long', day: 'numeric', month: 'short' }).format(new Date(now)).toLocaleUpperCase(locale())}</Text>
+          <Text style={st.title}>{t('Today')}</Text>
         </View>
-        <View style={st.streak} accessible accessibilityLabel={`${streak}-day streak`}>
+        <View style={st.streak} accessible accessibilityLabel={tn(streak, '{n}-day streak', '{n}-day streak')}>
           <Text style={st.streakText}>
-            {streak} {streak === 1 ? 'day' : 'days'}
+            {tn(streak, '{n} day', '{n} days')}
           </Text>
         </View>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('Settings')} onPress={() => openSettings(true)} style={st.iconButton}>
+          <Ionicons name="settings-outline" size={22} color={C.muted} />
+        </Pressable>
         {__DEV__ && (
           <Pressable accessibilityLabel="Debug options" onPress={() => setMenuOpen((o) => !o)} style={st.iconButton}>
             <Ionicons name="ellipsis-horizontal" size={22} color={C.muted} />
@@ -87,9 +90,9 @@ export default function TodayScreen() {
       {/* Review: count on the left, action on the right */}
       <View style={st.dueCard}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={st.dueLabel}>Due for review</Text>
+          <Text style={st.dueLabel}>{t('Due for review')}</Text>
           <Text style={st.dueCount}>
-            {due.length} <Text style={st.dueOf}>{due.length === 1 ? 'word' : 'words'}</Text>
+            {due.length} <Text style={st.dueOf}>{due.length === 1 ? t('word') : t('words')}</Text>
           </Text>
           <Text style={st.dueNote}>{dueNote}</Text>
         </View>
@@ -98,21 +101,21 @@ export default function TodayScreen() {
           onPress={() => setTab(canPractise ? 'review' : 'learn')}
           style={({ pressed }) => [st.pill, pressed && { opacity: 0.85 }]}
         >
-          <Text style={st.pillText}>{canPractise ? 'Start review' : 'Learn'}</Text>
+          <Text style={st.pillText}>{canPractise ? t('Start review') : t('Learn')}</Text>
         </Pressable>
       </View>
 
       <RoutineCard />
 
-      <Group title="Words">
+      <Group title={t('Words')}>
         <Row
-          label="Learn new words"
-          value={picked.length ? `${picked.length} picked` : 'pick some'}
+          label={t('Learn new words')}
+          value={picked.length ? t('{n} picked', { n: picked.length }) : t('pick some')}
           onPress={() => setTab(picked.length ? 'learn' : 'words')}
         />
-        <Row label="Remember list" value={`${listCount} ${listCount === 1 ? 'word' : 'words'}`} onPress={() => setTab('words')} />
-        <Row label="Listen list" value={`${listenCount} ${listenCount === 1 ? 'sentence' : 'sentences'}`} onPress={() => setListenOpen(true)} />
-        <Row label="Progress" value={`${learned.length} learned`} onPress={() => setTab('progress')} last />
+        <Row label={t('Remember list')} value={tn(listCount, '{n} word', '{n} words')} onPress={() => setTab('words')} />
+        <Row label={t('Listen list')} value={tn(listenCount, '{n} sentence', '{n} sentences')} onPress={() => setListenOpen(true)} />
+        <Row label={t('Progress')} value={t('{n} learned', { n: learned.length })} onPress={() => setTab('progress')} last />
       </Group>
 
       {listenOpen && <ListenScreen onClose={() => setListenOpen(false)} />}

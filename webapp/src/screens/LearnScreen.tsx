@@ -1,4 +1,5 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { t, tn } from '../i18n';
 import {
   ArticleChip, Card, Logo, PrimaryButton, ProgressBar, ScheduleTimeline, SectionLabel, SentencePlayer, TipBox,
 } from '../components';
@@ -16,14 +17,14 @@ export default function LearnScreen() {
     return (
       <View style={st.empty}>
         <Logo size={64} />
-        <Text style={st.emptyTitle}>{unpicked > 0 ? 'Pick words to learn' : "You've met every word"}</Text>
+        <Text style={st.emptyTitle}>{unpicked > 0 ? t('Pick words to learn') : t("You've met every word")}</Text>
         <Text style={st.emptyText}>
           {unpicked > 0
-            ? `Choose from ${unpicked} words in the Words tab, or add your own.`
-            : 'Add your own words in the Words tab. Keep reviewing so the others stay strong.'}
+            ? tn(unpicked, 'Choose from {n} word in the Words tab, or add your own.', 'Choose from {n} words in the Words tab, or add your own.')
+            : t('Add your own words in the Words tab. Keep reviewing so the others stay strong.')}
         </Text>
         <View style={{ alignSelf: 'stretch', marginTop: 8 }}>
-          <PrimaryButton title="Open Words" onPress={() => setTab('words')} />
+          <PrimaryButton title={t('Open Words')} onPress={() => setTab('words')} />
         </View>
       </View>
     );
@@ -40,7 +41,7 @@ export default function LearnScreen() {
     <View style={{ flex: 1, backgroundColor: C.ground }}>
       <ScrollView contentContainerStyle={st.content}>
         <ProgressBar value={position - 1} total={total} label={`${position}/${total}`} />
-        <SectionLabel>{`${word.topic} · New word`}</SectionLabel>
+        <SectionLabel>{`${word.topic} · ${t('New word')}`}</SectionLabel>
 
         <Card>
           <ArticleChip article={word.article} showGender />
@@ -58,13 +59,13 @@ export default function LearnScreen() {
         </Card>
 
         <View style={{ gap: 14 }}>
-          <SectionLabel>Your review schedule</SectionLabel>
+          <SectionLabel>{t('Your review schedule')}</SectionLabel>
           <ScheduleTimeline />
-          <Text style={st.sub}>Each review lands just as you're about to forget — that's when a memory sticks best.</Text>
+          <Text style={st.sub}>{t("Each review lands just as you're about to forget — that's when a memory sticks best.")}</Text>
         </View>
       </ScrollView>
       <View style={st.footer}>
-        <PrimaryButton title="Got it · next word" onPress={() => learn(word.id)} />
+        <PrimaryButton title={t('Got it · next word')} onPress={() => learn(word.id)} />
       </View>
     </View>
   );

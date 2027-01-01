@@ -1,4 +1,5 @@
 import { ReactNode, useEffect, useRef, useState } from 'react';
+import { t } from '../i18n';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { Alert } from '../dialogs';
 import { initialWindowMetrics, SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -98,7 +99,7 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
   const save = () => {
     const german = draft.german.trim();
     if (!german || !draft.english.trim()) {
-      Alert.alert('Missing word', 'Please fill in the German word and the English meaning.');
+      Alert.alert(t('Missing word'), t('Please fill in the German word and the English meaning.'));
       return;
     }
     // Delete the old clips that were replaced or removed.
@@ -118,10 +119,10 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
   };
 
   const confirmDelete = () =>
-    Alert.alert('Delete this word?', `${fullForm(draft)} and its recordings will be removed.`, [
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert(t('Delete this word?'), t('{word} and its recordings will be removed.', { word: fullForm(draft) }), [
+      { text: t('Cancel'), style: 'cancel' },
       {
-        text: 'Delete',
+        text: t('Delete'),
         style: 'destructive',
         onPress: () => {
           fresh.current.forEach((n) => deleteRecording(n));
@@ -132,10 +133,10 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
     ]);
 
   const confirmRestore = () =>
-    Alert.alert('Restore the original text?', 'Your changes to the text are undone. Recordings and progress stay.', [
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert(t('Restore the original text?'), t('Your changes to the text are undone. Recordings and progress stay.'), [
+      { text: t('Cancel'), style: 'cancel' },
       {
-        text: 'Restore',
+        text: t('Restore'),
         onPress: () => {
           restoreOriginal(word.id);
           if (original) {
@@ -160,11 +161,11 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
   return (
     <View style={st.fill}>
       <View style={[st.topBar, { paddingTop: insets.top, paddingLeft: insets.left + 8, paddingRight: insets.right + 8 }]}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Cancel" onPress={cancel} hitSlop={8} style={st.closeBtn}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('Cancel')} onPress={cancel} hitSlop={8} style={st.closeBtn}>
           <Ionicons name="close" size={26} color={C.ink} />
         </Pressable>
         <Text style={st.barTitle} numberOfLines={1}>
-          {isNewWord ? 'New word' : 'Edit word'}
+          {isNewWord ? t('New word') : t('Edit word')}
         </Text>
         <View style={st.closeBtn} />
       </View>
@@ -175,8 +176,8 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive"
         >
-            <Section title="Word">
-              <Text style={st.fieldLabel}>Article</Text>
+            <Section title={t('Word')}>
+              <Text style={st.fieldLabel}>{t('Article')}</Text>
               <View style={st.articles}>
                 {ALL_ARTICLES.map((a: Article) => {
                   const selected = draft.article === a;
@@ -186,7 +187,7 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
                       key={a}
                       accessibilityRole="radio"
                       accessibilityState={{ selected }}
-                      accessibilityLabel={a === 'none' ? 'No article, adjective or adverb' : a}
+                      accessibilityLabel={a === 'none' ? t('No article, adjective or adverb') : a}
                       onPress={() => set('article', a)}
                       style={[
                         st.articleBtn,
@@ -197,42 +198,42 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
                       ]}
                     >
                       <Text style={[st.articleText, { color: selected ? style.color : C.muted }]}>
-                        {a === 'none' ? 'No article · adjective / adverb' : a}
+                        {a === 'none' ? t('No article · adjective / adverb') : a}
                       </Text>
                     </Pressable>
                   );
                 })}
               </View>
               <Field
-                label="German"
+                label={t('German')}
                 value={draft.german}
                 onChange={(v) => set('german', v)}
                 placeholder={draft.article === 'none' ? 'schnell' : 'Schmetterling'}
               />
               {draft.article !== 'none' && (
-                <Field label="Plural" value={draft.plural} onChange={(v) => set('plural', v)} placeholder="die Schmetterlinge" />
+                <Field label={t('Plural')} value={draft.plural} onChange={(v) => set('plural', v)} placeholder="die Schmetterlinge" />
               )}
-              <Field label="English" value={draft.english} onChange={(v) => set('english', v)} placeholder="butterfly" />
-              <Field label="Topic" value={draft.topic} onChange={(v) => set('topic', v)} placeholder="Tiere" />
+              <Field label={t('English')} value={draft.english} onChange={(v) => set('english', v)} placeholder="butterfly" />
+              <Field label={t('Topic')} value={draft.topic} onChange={(v) => set('topic', v)} placeholder="Tiere" />
             </Section>
 
-            <Section title="Example">
+            <Section title={t('Example')}>
               <Field
-                label="Example sentence (German)"
+                label={t('Example sentence (German)')}
                 value={draft.example}
                 onChange={(v) => set('example', v)}
                 placeholder="Ein Schmetterling sitzt auf der Blume."
                 multiline
               />
               <Field
-                label="Translation"
+                label={t('Translation')}
                 value={draft.exampleTranslation}
                 onChange={(v) => set('exampleTranslation', v)}
                 placeholder="A butterfly is sitting on the flower."
                 multiline
               />
               <Field
-                label="Tip (optional)"
+                label={t('Tip (optional)')}
                 value={draft.tip ?? ''}
                 onChange={(v) => set('tip', v)}
                 placeholder="Nouns ending in -ling are masculine."
@@ -240,9 +241,9 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
               />
             </Section>
 
-            <Section title="Sentence recording">
+            <Section title={t('Sentence recording')}>
               <VoiceRecorder
-                hint={draft.example ? `Say “${draft.example}”` : 'Write an example sentence first, then record it.'}
+                hint={draft.example ? t('Say “{sentence}”', { sentence: draft.example }) : t('Write an example sentence first, then record it.')}
                 value={draft.exampleAudio}
                 fileStem={`${draft.id}-example`}
                 fallbackText={draft.example}
@@ -252,12 +253,12 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
               />
             </Section>
 
-            <Section title="Learning">
+            <Section title={t('Learning')}>
               <View style={st.switchRow}>
                 <View style={{ flex: 1 }}>
-                  <Text style={st.switchLabel}>Add to my learning</Text>
+                  <Text style={st.switchLabel}>{t('Add to my learning')}</Text>
                   <Text style={st.switchHint}>
-                    {isNew(draft) ? 'Shows up in the Learn tab.' : 'In your reviews. Switch off to stop learning it.'}
+                    {isNew(draft) ? t('Shows up in the Learn tab.') : t('In your reviews. Switch off to stop learning it.')}
                   </Text>
                 </View>
                 <Switch
@@ -268,11 +269,11 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
                       return;
                     }
                     Alert.alert(
-                      'Stop learning this word?',
-                      'It leaves your reviews and goes back to "not picked". Its review progress is reset when you save.',
+                      t('Stop learning this word?'),
+                      t('It leaves your reviews and goes back to "not picked". Its review progress is reset when you save.'),
                       [
-                        { text: 'Cancel', style: 'cancel' },
-                        { text: 'Stop learning', style: 'destructive', onPress: () => setDraft((d) => ({ ...reset(d), queued: false })) },
+                        { text: t('Cancel'), style: 'cancel' },
+                        { text: t('Stop learning'), style: 'destructive', onPress: () => setDraft((d) => ({ ...reset(d), queued: false })) },
                       ],
                     );
                   }}
@@ -281,8 +282,8 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
               </View>
               <View style={st.switchRow}>
                 <View style={{ flex: 1 }}>
-                  <Text style={st.switchLabel}>On my listen list</Text>
-                  <Text style={st.switchHint}>Plays hands-free in the Listen player.</Text>
+                  <Text style={st.switchLabel}>{t('On my listen list')}</Text>
+                  <Text style={st.switchHint}>{t('Plays hands-free in the Listen player.')}</Text>
                 </View>
                 <Switch
                   value={isInListen(draft)}
@@ -292,8 +293,8 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
               </View>
               <View style={st.switchRow}>
                 <View style={{ flex: 1 }}>
-                  <Text style={st.switchLabel}>On my remember list</Text>
-                  <Text style={st.switchHint}>Used for extra practice and the 3-6-9 routine.</Text>
+                  <Text style={st.switchLabel}>{t('On my remember list')}</Text>
+                  <Text style={st.switchHint}>{t('Used for extra practice and the 3-6-9 routine.')}</Text>
                 </View>
                 <Switch
                   value={!!draft.starred}
@@ -305,8 +306,8 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
 
             {!isNewWord && (
               <View style={{ gap: 8 }}>
-                {original && <PrimaryButton title="Restore original text" fill={C.white} color={C.ink} onPress={confirmRestore} />}
-                <PrimaryButton title="Delete word" fill={C.orangeTint} color={C.orangeInk} onPress={confirmDelete} />
+                {original && <PrimaryButton title={t('Restore original text')} fill={C.white} color={C.ink} onPress={confirmRestore} />}
+                <PrimaryButton title={t('Delete word')} fill={C.orangeTint} color={C.orangeInk} onPress={confirmDelete} />
               </View>
             )}
         </ScrollView>
@@ -319,7 +320,7 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
           ]}
         >
           <Pressable accessibilityRole="button" onPress={cancel} style={[st.actionBtn, st.cancelBtn]}>
-            <Text style={st.cancelText}>Cancel</Text>
+            <Text style={st.cancelText}>{t('Cancel')}</Text>
           </Pressable>
           <Pressable
             accessibilityRole="button"
@@ -328,7 +329,7 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
             onPress={save}
             style={[st.actionBtn, st.saveBtn, saveDisabled && { opacity: 0.5 }]}
           >
-            <Text style={st.saveText}>{saveDisabled ? 'Stop recording first' : 'Save'}</Text>
+            <Text style={st.saveText}>{saveDisabled ? t('Stop recording first') : t('Save')}</Text>
           </Pressable>
         </View>
       </KeyboardAvoidingView>

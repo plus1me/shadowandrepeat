@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { t } from './i18n';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { C } from './theme';
 
@@ -13,7 +14,7 @@ const waiting: Dialog[] = [];
 
 export const Alert = {
   alert(title: string, message?: string, buttons?: DialogButton[]) {
-    const d = { title, message, buttons: buttons?.length ? buttons : [{ text: 'OK' }] };
+    const d = { title, message, buttons: buttons?.length ? buttons : [{ text: t('OK') }] };
     if (show) show(d);
     else waiting.push(d);
   },

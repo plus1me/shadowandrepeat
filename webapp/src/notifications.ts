@@ -1,4 +1,5 @@
 import * as Notifications from 'expo-notifications';
+import { t } from './i18n';
 import { Platform } from 'react-native';
 import { ReminderTime, SESSIONS, SessionKey } from './routine';
 
@@ -19,7 +20,7 @@ Notifications.setNotificationHandler({
 async function ensurePermission(): Promise<boolean> {
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL, {
-      name: 'Daily 3-6-9 routine',
+      name: t('Daily 3-6-9 routine'),
       importance: Notifications.AndroidImportance.DEFAULT,
     });
   }
@@ -42,17 +43,17 @@ export async function scheduleRoutineReminders(
     if (!enabled) return true;
     if (!(await ensurePermission())) return false;
     for (const s of SESSIONS) {
-      const t = times[s.key];
+      const time = times[s.key];
       await Notifications.scheduleNotificationAsync({
         content: {
-          title: `${s.german} · ${s.reps}× repeat`,
-          body: `Time for your ${s.title.toLowerCase()} routine: hear and say each word ${s.reps} times.`,
+          title: `${s.german} · ${t('{n}× repeat', { n: s.reps })}`,
+          body: t('Time for your routine ({session}): hear and say each word {n} times.', { session: t(s.title), n: s.reps }),
           data: { session: s.key },
         },
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.DAILY,
-          hour: t.hour,
-          minute: t.minute,
+          hour: time.hour,
+          minute: time.minute,
           channelId: CHANNEL,
         },
       });

@@ -1,23 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
+import { locale, t } from '../i18n';
 import { useState } from 'react';
 import { LayoutChangeEvent, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Path, Text as SvgText } from 'react-native-svg';
 import { ArticleChip, SectionLabel, StatTile } from '../components';
-import { Alert } from '../dialogs';
-import { Group, Row } from '../Grouped';
-import { hasOwnSentence } from '../audio';
 import { DAY, fullForm, INTERVALS, isNew, recall, relative, TARGET_RECALL, Word } from '../scheduler';
 import { useStore } from '../store';
 import { C } from '../theme';
 
-const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
-
-const DE_WEEKDAY = new Intl.DateTimeFormat('de-DE', { weekday: 'short' });
 
 export default function ProgressScreen() {
-  const { words, now: getNow, exportBackup, importBackup } = useStore();
-  const [busy, setBusy] = useState<'export' | 'import' | null>(null);
-  const recordingCount = words.filter(hasOwnSentence).length;
+  const { words, now: getNow } = useStore();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const now = getNow();
@@ -42,15 +35,15 @@ export default function ProgressScreen() {
       const d = w.dueDate ?? Infinity;
       return d < end.getTime() && (i === 0 || d >= start.getTime());
     }).length;
-    return { label: i === 0 ? 'Heute' : DE_WEEKDAY.format(start), count };
+    return { label: i === 0 ? t('Today') : new Intl.DateTimeFormat(locale(), { weekday: 'short' }).format(start), count };
   });
   const maxCount = Math.max(1, ...upcoming.map((u) => u.count));
 
   return (
     <ScrollView style={{ backgroundColor: C.ground }} contentContainerStyle={st.content}>
       <View style={{ gap: 4 }}>
-        <Text style={st.title}>Progress</Text>
-        <Text style={st.sub}>How your memory is holding up</Text>
+        <Text style={st.title}>{t('Progress')}</Text>
+        <Text style={st.sub}>{t('How your memory is holding up')}</Text>
       </View>
 
       {selected ? (
@@ -58,7 +51,7 @@ export default function ProgressScreen() {
           <View style={st.cardHead}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`Word: ${fullForm(selected)}. Change word`}
+              accessibilityLabel={t('Word: {word}. Change word', { word: fullForm(selected) })}
               onPress={() => setPickerOpen((o) => !o)}
               style={st.row8}
             >
@@ -67,7 +60,7 @@ export default function ProgressScreen() {
               <Ionicons name={pickerOpen ? 'chevron-up' : 'chevron-down'} size={16} color={C.muted} />
             </Pressable>
             <Text style={st.footnote}>
-              Stage {selected.stage + 1} of {INTERVALS.length}
+              {t('Stage {i} of {n}', { i: selected.stage + 1, n: INTERVALS.length })}
             </Text>
           </View>
 
@@ -91,36 +84,36 @@ export default function ProgressScreen() {
           <ForgettingCurve word={selected} now={now} />
 
           <View style={st.legend}>
-            <LegendItem label="With reviews" color={C.blue} />
-            <LegendItem label="Without" color={C.curveGrey} dashed />
-            <LegendItem label="80% target" color={C.yellow} dashed />
+            <LegendItem label={t('With reviews')} color={C.blue} />
+            <LegendItem label={t('Without')} color={C.curveGrey} dashed />
+            <LegendItem label={t('80% target')} color={C.yellow} dashed />
           </View>
 
           <View style={st.row8}>
-            <StatTile label="Recall now" value={`${Math.round(recall(selected, now) * 100)}%`} />
+            <StatTile label={t('Recall now')} value={`${Math.round(recall(selected, now) * 100)}%`} />
             <StatTile
-              label="Next review"
-              value={!selected.dueDate ? '—' : selected.dueDate <= now ? 'due now' : relative(selected.dueDate, now)}
+              label={t('Next review')}
+              value={!selected.dueDate ? '—' : selected.dueDate <= now ? t('due now') : relative(selected.dueDate, now)}
             />
           </View>
         </View>
       ) : (
         <View style={st.card}>
-          <Text style={st.wordName}>No curves yet</Text>
+          <Text style={st.wordName}>{t('No curves yet')}</Text>
           <Text style={st.sub}>
-            Learn a few words and you'll see each one's forgetting curve here, and how every review flattens it.
+            {t("Learn a few words and you'll see each one's forgetting curve here, and how every review flattens it.")}
           </Text>
         </View>
       )}
 
       <View style={st.row8}>
-        <StatTile label="Words learned" value={`${learned.length}`} />
-        <StatTile label="Reviews" value={`${reviews}`} />
-        <StatTile label="Avg. recall" value={`${Math.round(avg * 100)}%`} />
+        <StatTile label={t('Words learned')} value={`${learned.length}`} />
+        <StatTile label={t('Reviews')} value={`${reviews}`} />
+        <StatTile label={t('Avg. recall')} value={`${Math.round(avg * 100)}%`} />
       </View>
 
       <View style={{ gap: 12 }}>
-        <SectionLabel>Reviews coming up</SectionLabel>
+        <SectionLabel>{t('Reviews coming up')}</SectionLabel>
         <View style={st.bars}>
           {upcoming.map((u, i) => (
             <View key={i} style={st.barCol}>
@@ -141,58 +134,6 @@ export default function ProgressScreen() {
         </View>
       </View>
 
-      <Group title="Backup">
-        <Row
-          label={busy === 'export' ? 'Preparing backup…' : 'Download backup'}
-          value={`${plural(words.length, 'word')} · ${plural(recordingCount, 'recording')}`}
-          trailing={<Ionicons name="download-outline" size={18} color={C.blue} />}
-          onPress={async () => {
-            if (busy) return;
-            setBusy('export');
-            try {
-              await exportBackup();
-            } catch (e) {
-              Alert.alert('Backup failed', e instanceof Error ? e.message : 'Please try again.');
-            } finally {
-              setBusy(null);
-            }
-          }}
-        />
-        <Row
-          last
-          label={busy === 'import' ? 'Restoring…' : 'Restore from backup'}
-          trailing={<Ionicons name="cloud-upload-outline" size={18} color={C.blue} />}
-          onPress={() => {
-            if (busy) return;
-            Alert.alert(
-              'Restore from backup?',
-              'This replaces all words, lists, progress and recordings on this device with the ones in the backup file.',
-              [
-                { text: 'Cancel', style: 'cancel' },
-                {
-                  text: 'Choose file',
-                  style: 'destructive',
-                  onPress: async () => {
-                    setBusy('import');
-                    try {
-                      const r = await importBackup();
-                      if (r) Alert.alert('Backup restored', `${plural(r.words, 'word')} and ${plural(r.recordings, 'recording')} are now on this device.`);
-                    } catch (e) {
-                      Alert.alert("Couldn't restore", e instanceof Error ? e.message : 'Please try again.');
-                    } finally {
-                      setBusy(null);
-                    }
-                  },
-                },
-              ],
-            );
-          }}
-        />
-      </Group>
-      <Text style={st.backupNote}>
-        Move everything to another phone or browser: download a backup here, then open the app there and choose
-        Restore from backup.
-      </Text>
     </ScrollView>
   );
 }
@@ -247,7 +188,7 @@ function ForgettingCurve({ word, now }: { word: Word; now: number }) {
   }
 
   const ticks = [0, 0.5, 1].map((f) => f * spanDays);
-  const fmtDay = (d: number) => `${d < 10 ? d.toFixed(d % 1 === 0 ? 0 : 1) : Math.round(d)} d`;
+  const fmtDay = (d: number) => t('{n} d', { n: d < 10 ? d.toFixed(d % 1 === 0 ? 0 : 1) : Math.round(d) });
   const pct = Math.round(recall(word, now) * 100);
 
   return (
@@ -255,7 +196,7 @@ function ForgettingCurve({ word, now }: { word: Word; now: number }) {
       onLayout={(e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width)}
       style={{ height }}
       accessible
-      accessibilityLabel={`Forgetting curve for ${fullForm(word)}. Recall now about ${pct} percent.`}
+      accessibilityLabel={t('Forgetting curve for {word}. Recall now about {pct} percent.', { word: fullForm(word), pct })}
     >
       {width > 0 && (
         <Svg width={width} height={height}>
@@ -278,7 +219,7 @@ function ForgettingCurve({ word, now }: { word: Word; now: number }) {
           ))}
           <Line x1={x(now)} x2={x(now)} y1={pad.top} y2={height - pad.bottom} stroke={C.ink} strokeOpacity={0.35} />
           <SvgText x={x(now)} y={pad.top - 4} fontSize={10} fill={C.muted} textAnchor="middle">
-            now
+            {t('now')}
           </SvgText>
           {ticks.map((d, i) => (
             <SvgText
@@ -299,7 +240,6 @@ function ForgettingCurve({ word, now }: { word: Word; now: number }) {
 }
 
 const st = StyleSheet.create({
-  backupNote: { fontSize: 13, color: C.muted, paddingHorizontal: 16, marginTop: -10, lineHeight: 18 },
   content: { padding: 24, paddingTop: 16, gap: 20 },
   title: { fontSize: 32, fontWeight: '800', color: C.ink },
   sub: { fontSize: 15, color: C.muted, lineHeight: 21 },

@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { t, tn } from './i18n';
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { Alert } from './dialogs';
@@ -23,16 +24,16 @@ export function RoutineCard() {
   return (
     <>
       <Group
-        title={`3-6-9 routine · ${doneCount}/3`}
+        title={`${t('3-6-9 routine')} · ${doneCount}/3`}
         right={
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Reminders ${routine.remindersOn ? 'on' : 'off'}. Change reminder times`}
+            accessibilityLabel={routine.remindersOn ? t('Reminders on. Change reminder times') : t('Reminders off. Change reminder times')}
             onPress={() => setSettingsOpen(true)}
             style={st.bell}
           >
             <Ionicons name={routine.remindersOn ? 'notifications' : 'notifications-off-outline'} size={15} color={C.blue} />
-            <Text style={st.bellText}>{routine.remindersOn ? 'Reminders on' : 'Reminders'}</Text>
+            <Text style={st.bellText}>{routine.remindersOn ? t('Reminders on') : t('Reminders')}</Text>
           </Pressable>
         }
       >
@@ -42,7 +43,7 @@ export function RoutineCard() {
           return (
             <Row
               key={s.key}
-              label={`${s.title} · ${s.reps}×`}
+              label={`${t(s.title)} · ${s.reps}×`}
               strong={isNow}
               dim={done}
               last={i === SESSIONS.length - 1}
@@ -50,10 +51,10 @@ export function RoutineCard() {
               onPress={() => openSession(s.key)}
               trailing={
                 done ? (
-                  <Text style={st.done}>Done</Text>
+                  <Text style={st.done}>{t('Done')}</Text>
                 ) : isNow ? (
                   <View style={st.nowPill}>
-                    <Text style={st.nowText}>Start</Text>
+                    <Text style={st.nowText}>{t('Start')}</Text>
                   </View>
                 ) : undefined
               }
@@ -63,8 +64,10 @@ export function RoutineCard() {
       </Group>
       <Text style={st.caption}>
         {count === 0
-          ? 'Learn a few words or star some for your remember list to start the routine.'
-          : `Hear and repeat ${usingList ? `your remember list (${count})` : `your ${count} newest words`} — 3, 6 and 9 times a day.`}
+          ? t('Learn a few words or star some for your remember list to start the routine.')
+          : usingList
+            ? t('Hear and repeat your remember list ({n}) — 3, 6 and 9 times a day.', { n: count })
+            : tn(count, 'Hear and repeat your newest word — 3, 6 and 9 times a day.', 'Hear and repeat your {n} newest words — 3, 6 and 9 times a day.')}
       </Text>
 
       {settingsOpen && <ReminderSettings onClose={() => setSettingsOpen(false)} />}
@@ -89,28 +92,28 @@ function ReminderSheet({ onClose }: { onClose: () => void }) {
 
   const toggle = async (on: boolean) => {
     if (!remindersSupported) {
-      Alert.alert('Reminders need the phone app', 'Routine reminders work in the iPhone and Android app. On the website you can still do every session.');
+      Alert.alert(t('Reminders need the phone app'), t('Routine reminders work in the iPhone and Android app. On the website you can still do every session.'));
       return;
     }
     setBusy(true);
     const ok = await setRemindersOn(on);
     setBusy(false);
     if (on && !ok) {
-      Alert.alert('Notifications are off', 'Allow notifications for Vergissmeinnicht in Settings to get routine reminders.');
+      Alert.alert(t('Notifications are off'), t('Allow notifications for Shadow & Repeat in Settings to get routine reminders.'));
     }
   };
 
   return (
     <View style={st.backdrop}>
-      <Pressable style={{ flex: 1 }} accessibilityLabel="Close" onPress={onClose} />
+      <Pressable style={{ flex: 1 }} accessibilityLabel={t('Close')} onPress={onClose} />
       <View style={[st.sheet, { paddingBottom: Math.max(insets.bottom, 16), paddingLeft: insets.left + 20, paddingRight: insets.right + 20 }]}>
         <View style={st.grabber} />
-        <Text style={st.sheetTitle}>Routine reminders</Text>
+        <Text style={st.sheetTitle}>{t('Routine reminders')}</Text>
 
         <View style={st.switchRow}>
           <View style={{ flex: 1 }}>
-            <Text style={st.rowTitle}>Remind me 3 times a day</Text>
-            <Text style={st.rowSub}>A notification at each session time</Text>
+            <Text style={st.rowTitle}>{t('Remind me 3 times a day')}</Text>
+            <Text style={st.rowSub}>{t('A notification at each session time')}</Text>
           </View>
           <Switch
             value={routine.remindersOn}
@@ -121,33 +124,33 @@ function ReminderSheet({ onClose }: { onClose: () => void }) {
         </View>
 
         {SESSIONS.map((s) => {
-          const t = routine.times[s.key];
+          const time = routine.times[s.key];
           return (
             <View key={s.key} style={[st.timeRow, !routine.remindersOn && { opacity: 0.5 }]}>
               <Ionicons name={s.icon} size={20} color={C.ink} />
               <View style={{ flex: 1 }}>
                 <Text style={st.rowTitle}>{s.german}</Text>
                 <Text style={st.rowSub}>
-                  {s.title} · {s.reps}×
+                  {t(s.title)} · {s.reps}×
                 </Text>
               </View>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`${s.title} 15 minutes earlier`}
+                accessibilityLabel={t('{session} 15 minutes earlier', { session: t(s.title) })}
                 disabled={!routine.remindersOn}
-                onPress={() => setReminderTime(s.key, shiftTime(t, -15))}
+                onPress={() => setReminderTime(s.key, shiftTime(time, -15))}
                 style={st.step}
               >
                 <Ionicons name="remove" size={20} color={C.ink} />
               </Pressable>
-              <Text style={st.time} accessibilityLabel={`${s.title} at ${formatTime(t)}`}>
-                {formatTime(t)}
+              <Text style={st.time} accessibilityLabel={t('{session} at {time}', { session: t(s.title), time: formatTime(time) })}>
+                {formatTime(time)}
               </Text>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`${s.title} 15 minutes later`}
+                accessibilityLabel={t('{session} 15 minutes later', { session: t(s.title) })}
                 disabled={!routine.remindersOn}
-                onPress={() => setReminderTime(s.key, shiftTime(t, 15))}
+                onPress={() => setReminderTime(s.key, shiftTime(time, 15))}
                 style={st.step}
               >
                 <Ionicons name="add" size={20} color={C.ink} />
@@ -157,7 +160,7 @@ function ReminderSheet({ onClose }: { onClose: () => void }) {
         })}
 
         <Pressable accessibilityRole="button" onPress={onClose} style={st.doneBtn}>
-          <Text style={st.doneBtnText}>Done</Text>
+          <Text style={st.doneBtnText}>{t('Done')}</Text>
         </Pressable>
       </View>
     </View>

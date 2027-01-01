@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Shadow &amp; Repeat – Learn German words you won't forget</title>
-  <meta name="description" content="Listen, shadow and repeat German words at the right moment. Spaced repetition based on the Ebbinghaus forgetting curve. Free on the web, iPhone and Android." />
+  <title data-i18n="home.title">Shadow &amp; Repeat – Learn German words you won’t forget</title>
+  <meta name="description" content="Listen, shadow and repeat German words at the right moment. Spaced repetition based on the Ebbinghaus forgetting curve. Free on the web, iPhone and Android." data-i18n-content="home.desc" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0B1220" />
@@ -13,17 +13,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="css/site.css" />
+  <script src="js/i18n.js" defer></script>
 </head>
 <body class="home">
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a href="index.html" class="brand" aria-label="Shadow &amp; Repeat home"><img src="images/logo.svg" alt="" />Shadow <span class="amp">&amp;</span> Repeat</a>
-    <button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">&#9776;</button>
+    <a href="index.html" class="brand" aria-label="Shadow &amp; Repeat"><img src="images/logo.svg" alt="" />Shadow <span class="amp">&amp;</span> Repeat</a>
+    <button class="menu-btn" aria-label="Menu" data-i18n-aria-label="nav.menu" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">&#9776;</button>
     <nav class="nav-links">
-      <a href="index.html" class="active" aria-current="page">Home</a>
-      <a href="how-it-works.html">How it works</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="app/" class="btn">Try the app</a>
+      <a href="index.html" class="active" aria-current="page" data-i18n="nav.home">Home</a>
+      <a href="how-it-works.html" data-i18n="nav.how">How it works</a>
+      <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+      <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="nav.lang">
+        <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="de" lang="de">DE</button><button type="button" data-lang="tr" lang="tr">TR</button>
+      </div>
+      <a href="app/" class="btn" data-i18n="nav.try">Try the app</a>
     </nav>
   </div>
 </header>
@@ -39,25 +43,25 @@
 
   <div class="hero-grid">
     <div>
-      <span class="eyebrow"><span class="dot"></span>Spaced repetition for German</span>
-      <h1>Hear it. Say it.<span class="hl">Never forget it.</span></h1>
-      <p class="hero-sub">Shadow &amp; Repeat brings every word back just before you'd forget it. Listen to real sentences, repeat them out loud, and pick <b style="color:var(--der)">der</b>, <b style="color:var(--die)">die</b> or <b style="color:var(--das)">das</b> until it sticks.</p>
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="home.eyebrow">Spaced repetition for German</span></span>
+      <h1 data-i18n-html="home.h1">Hear it. Say it.<span class="hl">Never forget it.</span></h1>
+      <p class="hero-sub" data-i18n-html="home.sub">Shadow &amp; Repeat brings every word back just before you’d forget it. Listen to real sentences, repeat them out loud, and pick <b style="color:var(--der)">der</b>, <b style="color:var(--die)">die</b> or <b style="color:var(--das)">das</b> until it sticks.</p>
       <div class="hero-actions">
-        <a href="app/" class="btn btn-primary btn-lg">Try the app – free</a>
-        <a href="how-it-works.html" class="btn btn-quiet">How it works</a>
+        <a href="app/" class="btn btn-primary btn-lg" data-i18n="home.try">Try the app – free</a>
+        <a href="how-it-works.html" class="btn btn-quiet" data-i18n="nav.how">How it works</a>
       </div>
-      <p class="hero-note">Works in your browser. No account, no download. Coming to iPhone and Android.</p>
+      <p class="hero-note" data-i18n="home.note">Works in your browser. No account, no download. Coming to iPhone and Android.</p>
     </div>
 
-    <div class="phone" role="img" aria-label="App preview: choosing the article for Katze">
-      <div class="ph-top"><span>Review</span><span>5 of 12</span></div>
+    <div class="phone" role="img" aria-label="App preview: choosing the article for Katze" data-i18n-aria-label="home.phone">
+      <div class="ph-top"><span data-i18n="home.ph.review">Review</span><span data-i18n="home.ph.count">5 of 12</span></div>
       <div class="ph-bar"><i></i></div>
       <div class="ph-card">
         <div class="ph-word">Katze</div>
-        <div class="ph-en">cat</div>
+        <div class="ph-en" data-i18n="home.ph.en">cat</div>
         <div class="ph-sent">
           <span class="ph-play"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.8v10.4L12 7z" fill="#0B1220"/></svg></span>
-          <span><b>Die Katze schläft auf dem Sofa.</b><small>Example sentence voice</small></span>
+          <span><b>Die Katze schläft auf dem Sofa.</b><small data-i18n="home.ph.voice">Example sentence voice</small></span>
         </div>
       </div>
       <div class="ph-articles">
@@ -65,15 +69,15 @@
         <div class="ph-art die">die ✓</div>
         <div class="ph-art das">das</div>
       </div>
-      <div class="ph-none">No article · adjective / adverb</div>
+      <div class="ph-none" data-i18n="home.ph.none">No article · adjective / adverb</div>
     </div>
   </div>
 </main>
 <footer class="footer">
   <span>© 2027 Shadow &amp; Repeat</span>
-  <a href="how-it-works.html">How it works</a>
-  <a href="privacy.html">Privacy</a>
-  <a href="app/">Open the app</a>
+  <a href="how-it-works.html" data-i18n="nav.how">How it works</a>
+  <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+  <a href="app/" data-i18n="foot.open">Open the app</a>
 </footer>
 </body>
 </html>

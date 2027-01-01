@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { t } from './i18n';
 import { RecordingPresets, useAudioRecorder, useAudioRecorderState } from 'expo-audio';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -33,14 +34,14 @@ export function VoiceRecorder({
       setBusy(true);
       const ok = await prepareForRecording();
       if (!ok) {
-        Alert.alert('Microphone access needed', 'Allow microphone access in Settings to record your voice.');
+        Alert.alert(t('Microphone access needed'), t('Allow microphone access in Settings to record your voice.'));
         return;
       }
       await recorder.prepareToRecordAsync();
       recorder.record();
       onRecordingChange?.(true);
     } catch {
-      Alert.alert('Could not start recording', 'Please try again.');
+      Alert.alert(t('Could not start recording'), t('Please try again.'));
     } finally {
       setBusy(false);
     }
@@ -57,7 +58,7 @@ export function VoiceRecorder({
       const name = await keepRecording(recorder.uri, `${fileStem}-${Date.now()}.m4a`);
       onChange(name);
     } catch {
-      Alert.alert('Could not save the recording', 'Please try again.');
+      Alert.alert(t('Could not save the recording'), t('Please try again.'));
     } finally {
       setBusy(false);
     }
@@ -72,27 +73,27 @@ export function VoiceRecorder({
 
       <View style={st.row}>
         {recording ? (
-          <Pressable accessibilityRole="button" accessibilityLabel="Stop recording" onPress={stop} style={[st.recBtn, st.stopBtn]}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('Stop recording')} onPress={stop} style={[st.recBtn, st.stopBtn]}>
             <View style={st.stopSquare} />
-            <Text style={[st.recText, { color: C.ink }]}>Stop · 0:{String(seconds).padStart(2, '0')}</Text>
+            <Text style={[st.recText, { color: C.ink }]}>{t('Stop')} · 0:{String(seconds).padStart(2, '0')}</Text>
           </Pressable>
         ) : (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={value ? 'Record sentence again' : 'Record sentence'}
+            accessibilityLabel={value ? t('Record sentence again') : t('Record sentence')}
             onPress={start}
             disabled={disabled || busy}
             style={[st.recBtn, (disabled || busy) && { opacity: 0.4 }]}
           >
             <Ionicons name="mic" size={18} color={C.onAccent} />
-            <Text style={st.recText}>{value ? 'Record again' : 'Record sentence'}</Text>
+            <Text style={st.recText}>{value ? t('Record again') : t('Record sentence')}</Text>
           </Pressable>
         )}
 
         {!recording && (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={value ? 'Play your recording' : 'Hear the system voice'}
+            accessibilityLabel={value ? t('Play your recording') : t('Hear the system voice')}
             onPress={() => (value ? playRecording(value) : sayText(fallbackText))}
             disabled={!value && !fallbackText.trim()}
             style={[st.iconBtn, !value && !fallbackText.trim() && { opacity: 0.4 }]}
@@ -101,13 +102,13 @@ export function VoiceRecorder({
           </Pressable>
         )}
         {value && !recording && (
-          <Pressable accessibilityRole="button" accessibilityLabel="Delete your recording" onPress={() => onChange(undefined)} style={st.iconBtn}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('Delete your recording')} onPress={() => onChange(undefined)} style={st.iconBtn}>
             <Ionicons name="trash-outline" size={19} color={C.orange} />
           </Pressable>
         )}
       </View>
       <Text style={st.status}>
-        {recording ? 'Recording…' : value ? 'Your recording · plays in reviews and the routine' : 'No recording yet · the system voice is used'}
+        {recording ? t('Recording…') : value ? t('Your recording · plays in reviews and the routine') : t('No recording yet · the system voice is used')}
       </Text>
     </View>
   );
