@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "Vergissmeinnicht",
+    "slug": "vergissmeinnicht",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.nochmal.vergissmeinnicht"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0B1220",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.nochmal.vergissmeinnicht"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B1220"
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Vergissmeinnicht uses the microphone so you can record your own pronunciation of words and example sentences."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#F5B83D"
+        }
+      ]
+    ]
+  }
+}
