@@ -34,8 +34,9 @@ jobs:
       - name: Build website
         run: npx expo export --platform web --output-dir dist
         env:
-          # The site lives under /<repository name>/ on GitHub Pages.
-          EXPO_BASE_URL: /${{ github.event.repository.name }}
+          # Without a custom domain the site lives under /<repository name>/.
+          # With one (repository variable CUSTOM_DOMAIN set), it lives at the root.
+          EXPO_BASE_URL: ${{ vars.CUSTOM_DOMAIN == '' && format('/{0}', github.event.repository.name) || '' }}
       - run: touch dist/.nojekyll
       - uses: actions/configure-pages@v5
         with:
