@@ -1,5 +1,6 @@
-# Builds the website from webapp/ and publishes it to GitHub Pages on every push to main.
-# Site: https://<your-github-username>.github.io/shadowandrepeat/
+# Publishes the website on every push to main:
+#   website/  -> the pages (home, how it works, privacy) at the top of the site
+#   webapp/   -> the app, built into /app/
 name: Deploy website
 
 on:
@@ -31,19 +32,20 @@ jobs:
           cache-dependency-path: webapp/package-lock.json
       - run: npm ci
       - run: npm test
-      - name: Build website
-        run: npx expo export --platform web --output-dir dist
+      - name: Build the app
+        run: npx expo export --platform web --output-dir ../public/app
         env:
-          # Without a custom domain the site lives under /<repository name>/.
-          # With one (repository variable CUSTOM_DOMAIN set), it lives at the root.
-          EXPO_BASE_URL: ${{ vars.CUSTOM_DOMAIN == '' && format('/{0}', github.event.repository.name) || '' }}
-      - run: touch dist/.nojekyll
+          EXPO_BASE_URL: ${{ vars.CUSTOM_DOMAIN == '' && format('/{0}/app', github.event.repository.name) || '/app' }}
+      - name: Add the website pages
+        run: |
+          cp -r ../website/. ../public/
+          touch ../public/.nojekyll
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: webapp/dist
+          path: public
 
   deploy:
     needs: build
