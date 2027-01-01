@@ -63,3 +63,40 @@ export function deleteRecording(name?: string) {
   urls.delete(name);
   tx('readwrite', (s) => s.delete(name)).catch(() => {});
 }
+
+// ---- Backup: read and write recordings as base64 text ----
+
+export function listRecordings(): string[] {
+  return [...urls.keys()];
+}
+
+function blobToBase64(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1] ?? '');
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(blob);
+  });
+}
+
+export async function readRecording(name: string): Promise<{ data: string; type: string } | null> {
+  const url = urls.get(name);
+  if (!url) return null;
+  try {
+    const blob = await (await fetch(url)).blob();
+    return { data: await blobToBase64(blob), type: blob.type || 'audio/webm' };
+  } catch {
+    return null;
+  }
+}
+
+export async function writeRecording(name: string, data: string, type = 'audio/webm'): Promise<void> {
+  const bin = atob(data);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const blob = new Blob([bytes], { type });
+  const old = urls.get(name);
+  if (old) URL.revokeObjectURL(old);
+  urls.set(name, URL.createObjectURL(blob));
+  await tx('readwrite', (s) => s.put(blob, name));
+}

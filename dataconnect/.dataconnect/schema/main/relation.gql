@@ -1,0 +1,524 @@
+extend type ListItem {
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "ListItem", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `ListItem` table.
+  """
+  _count: Int! @fdc_generated(from: "ListItem.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `ListItem` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "ListItem.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `ListItem` table where the `listId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  listId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "ListItem.listId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `ListItem` table where the `wordId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  wordId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "ListItem.wordId", purpose: QUERY_COUNT)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "ListItem.id", purpose: ENTITY_ID)
+}
+extend type User {
+  """
+  ✨ List `UserProgress` objects in a one-to-many relationship (where `UserProgress`.`user` is this object).
+  """
+  userProgresses_on_user(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: UserProgress_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [UserProgress_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: UserProgress_Having
+  ): [UserProgress!]! @fdc_generated(from: "UserProgress.user", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  ✨ List `Word` objects in a one-to-many relationship (where `Word`.`creator` is this object).
+  """
+  words_on_creator(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Word_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Word_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Word_Having
+  ): [Word!]! @fdc_generated(from: "Word.creator", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  ✨ List `WordList` objects in a one-to-many relationship (where `WordList`.`creator` is this object).
+  """
+  wordLists_on_creator(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: WordList_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [WordList_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: WordList_Having
+  ): [WordList!]! @fdc_generated(from: "WordList.creator", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "User", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `User` table.
+  """
+  _count: Int! @fdc_generated(from: "User.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `avatarUrl` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  avatarUrl_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.avatarUrl", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `displayName` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  displayName_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.displayName", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `email` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  email_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.email", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `role` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  role_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.role", purpose: QUERY_COUNT)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "User.id", purpose: ENTITY_ID)
+}
+extend type UserProgress {
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "UserProgress", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `UserProgress` table.
+  """
+  _count: Int! @fdc_generated(from: "UserProgress.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `UserProgress` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "UserProgress.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `UserProgress` table where the `lastReviewedAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  lastReviewedAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "UserProgress.lastReviewedAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `UserProgress` table where the `masteryScore` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  masteryScore_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "UserProgress.masteryScore", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `UserProgress` table where the `userId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  userId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "UserProgress.userId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `UserProgress` table where the `wordId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  wordId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "UserProgress.wordId", purpose: QUERY_COUNT)
+  """
+  ✨ Sum the `masteryScore` field in the `UserProgress` table.
+  """
+  masteryScore_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Int @fdc_generated(from: "UserProgress.masteryScore", purpose: QUERY_SUM)
+  """
+  ✨ Average the `masteryScore` field in the `UserProgress` table.
+  """
+  masteryScore_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "UserProgress.masteryScore", purpose: QUERY_AVG)
+  """
+  ✨ Minimum of the `lastReviewedAt` field in the `UserProgress` table.
+  """
+  lastReviewedAt_min: Timestamp @fdc_generated(from: "UserProgress.lastReviewedAt", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `masteryScore` field in the `UserProgress` table.
+  """
+  masteryScore_min: Int @fdc_generated(from: "UserProgress.masteryScore", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `lastReviewedAt` field in the `UserProgress` table.
+  """
+  lastReviewedAt_max: Timestamp @fdc_generated(from: "UserProgress.lastReviewedAt", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `masteryScore` field in the `UserProgress` table.
+  """
+  masteryScore_max: Int @fdc_generated(from: "UserProgress.masteryScore", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "UserProgress.id", purpose: ENTITY_ID)
+}
+extend type Word {
+  """
+  ✨ List `ListItem` objects in a one-to-many relationship (where `ListItem`.`word` is this object).
+  """
+  listItems_on_word(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: ListItem_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [ListItem_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: ListItem_Having
+  ): [ListItem!]! @fdc_generated(from: "ListItem.word", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  ✨ List `UserProgress` objects in a one-to-many relationship (where `UserProgress`.`word` is this object).
+  """
+  userProgresses_on_word(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: UserProgress_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [UserProgress_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: UserProgress_Having
+  ): [UserProgress!]! @fdc_generated(from: "UserProgress.word", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "Word", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `Word` table.
+  """
+  _count: Int! @fdc_generated(from: "Word.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Word` table where the `creatorId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  creatorId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Word.creatorId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Word` table where the `englishText` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  englishText_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Word.englishText", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Word` table where the `exampleSentence` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  exampleSentence_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Word.exampleSentence", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Word` table where the `germanText` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  germanText_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Word.germanText", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Word` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Word.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Word` table where the `pronunciationAudioUrl` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  pronunciationAudioUrl_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Word.pronunciationAudioUrl", purpose: QUERY_COUNT)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "Word.id", purpose: ENTITY_ID)
+}
+extend type WordList {
+  """
+  ✨ List `ListItem` objects in a one-to-many relationship (where `ListItem`.`list` is this object).
+  """
+  listItems_on_list(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: ListItem_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [ListItem_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: ListItem_Having
+  ): [ListItem!]! @fdc_generated(from: "ListItem.list", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "WordList", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `WordList` table.
+  """
+  _count: Int! @fdc_generated(from: "WordList.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `WordList` table where the `creatorId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  creatorId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "WordList.creatorId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `WordList` table where the `description` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  description_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "WordList.description", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `WordList` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "WordList.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `WordList` table where the `isPublic` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  isPublic_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "WordList.isPublic", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `WordList` table where the `title` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  title_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "WordList.title", purpose: QUERY_COUNT)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "WordList.id", purpose: ENTITY_ID)
+}

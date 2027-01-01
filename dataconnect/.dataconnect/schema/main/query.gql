@@ -1,0 +1,267 @@
+extend type Query {
+  """
+  ✨ Look up a single `ListItem` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  listItem(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: ListItem_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: ListItem_FirstRow
+  ): ListItem @fdc_generated(from: "ListItem", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `User` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  user(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: User_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: User_FirstRow
+  ): User @fdc_generated(from: "User", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `UserProgress` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  userProgress(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: UserProgress_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: UserProgress_FirstRow
+  ): UserProgress @fdc_generated(from: "UserProgress", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Word` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  word(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Word_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Word_FirstRow
+  ): Word @fdc_generated(from: "Word", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `WordList` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  wordList(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: WordList_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: WordList_FirstRow
+  ): WordList @fdc_generated(from: "WordList", purpose: QUERY_SINGLE)
+  """
+  ✨ List `ListItem` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  listItems(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: ListItem_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [ListItem_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: ListItem_Having
+  ): [ListItem!]! @fdc_generated(from: "ListItem", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `User` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  users(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: User_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [User_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: User_Having
+  ): [User!]! @fdc_generated(from: "User", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `UserProgress` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  userProgresses(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: UserProgress_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [UserProgress_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: UserProgress_Having
+  ): [UserProgress!]! @fdc_generated(from: "UserProgress", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Word` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  words(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Word_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Word_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Word_Having
+  ): [Word!]! @fdc_generated(from: "Word", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `WordList` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  wordLists(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: WordList_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [WordList_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: WordList_Having
+  ): [WordList!]! @fdc_generated(from: "WordList", purpose: QUERY_MULTIPLE)
+}

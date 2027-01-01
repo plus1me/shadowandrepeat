@@ -1,0 +1,38 @@
+mutation CreateUserData @auth(level: USER) {
+  user_insert(data: { id_expr: "auth.uid", email: "user@example.com", role: "admin" })
+  wordList_insert(data: { title: "My German List", isPublic: true, creator: { id_expr: "auth.uid" } })
+  word_insert(data: { germanText: "Apfel", englishText: "Apple", creator: { id_expr: "auth.uid" } })
+  userProgress_insert(data: { masteryScore: 1, user: { id_expr: "auth.uid" }, word: { id: "00000000-0000-0000-0000-000000000000" } })
+  listItem_insert(data: { list: { id: "00000000-0000-0000-0000-000000000000" }, word: { id: "00000000-0000-0000-0000-000000000000" } })
+}
+
+mutation UpdateUserData @auth(level: USER) {
+  user_update(key: { id_expr: "auth.uid" }, data: { displayName: "New Name" })
+  wordList_update(key: { id: "00000000-0000-0000-0000-000000000000" }, data: { title: "Updated Title" })
+  word_update(key: { id: "00000000-0000-0000-0000-000000000000" }, data: { exampleSentence: "Der Apfel ist rot." })
+  userProgress_update(key: { id: "00000000-0000-0000-0000-000000000000" }, data: { masteryScore: 5 })
+}
+
+mutation DeleteUserData @auth(level: USER) {
+  listItem_delete(key: { id: "00000000-0000-0000-0000-000000000000" })
+  userProgress_delete(key: { id: "00000000-0000-0000-0000-000000000000" })
+  word_delete(key: { id: "00000000-0000-0000-0000-000000000000" })
+  wordList_delete(key: { id: "00000000-0000-0000-0000-000000000000" })
+  user_delete(key: { id_expr: "auth.uid" })
+}
+
+query GetMyData @auth(level: USER) {
+  user(key: { id_expr: "auth.uid" }) { email displayName }
+  wordList(id: "00000000-0000-0000-0000-000000000000") { title }
+  word(id: "00000000-0000-0000-0000-000000000000") { germanText englishText }
+  userProgress(id: "00000000-0000-0000-0000-000000000000") { masteryScore }
+  listItem(id: "00000000-0000-0000-0000-000000000000") { word { germanText } }
+}
+
+query ListAllData @auth(level: PUBLIC, insecureReason: "Publicly accessible dictionary data") {
+  users { email }
+  wordLists(where: { isPublic: { eq: true } }) { title }
+  words { germanText englishText }
+  userProgresses { masteryScore }
+  listItems { id }
+}

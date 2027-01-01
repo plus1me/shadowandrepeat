@@ -1,0 +1,562 @@
+extend type Mutation {
+  """
+  ✨ Insert a single `ListItem` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  listItem_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: ListItem_Data!
+  ): ListItem_KeyOutput! @fdc_generated(from: "ListItem", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert a single `User` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  user_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: User_Data!
+  ): User_KeyOutput! @fdc_generated(from: "User", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert a single `UserProgress` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  userProgress_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: UserProgress_Data!
+  ): UserProgress_KeyOutput! @fdc_generated(from: "UserProgress", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert a single `Word` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  word_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: Word_Data!
+  ): Word_KeyOutput! @fdc_generated(from: "Word", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert a single `WordList` into the table and return its key. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  wordList_insert(
+    """
+    Data object to insert into the table.
+    """
+    data: WordList_Data!
+  ): WordList_KeyOutput! @fdc_generated(from: "WordList", purpose: INSERT_SINGLE)
+  """
+  ✨ Insert `ListItem` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  listItem_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [ListItem_Data!]!
+  ): [ListItem_KeyOutput!]! @fdc_generated(from: "ListItem", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert `User` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  user_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [User_Data!]!
+  ): [User_KeyOutput!]! @fdc_generated(from: "User", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert `UserProgress` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  userProgress_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [UserProgress_Data!]!
+  ): [UserProgress_KeyOutput!]! @fdc_generated(from: "UserProgress", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert `Word` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  word_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [Word_Data!]!
+  ): [Word_KeyOutput!]! @fdc_generated(from: "Word", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert `WordList` objects into the table and return their keys. Columns not specified in `data` will receive defaults (e.g. `null`).
+  """
+  wordList_insertMany(
+    """
+    List of data objects to insert into the table.
+    """
+    data: [WordList_Data!]!
+  ): [WordList_KeyOutput!]! @fdc_generated(from: "WordList", purpose: INSERT_MULTIPLE)
+  """
+  ✨ Insert or update a single `ListItem` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `ListItem`.
+  """
+  listItem_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: ListItem_Data!
+  ): ListItem_KeyOutput! @fdc_generated(from: "ListItem", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update a single `User` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `User`.
+  """
+  user_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: User_Data!
+  ): User_KeyOutput! @fdc_generated(from: "User", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update a single `UserProgress` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `UserProgress`.
+  """
+  userProgress_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: UserProgress_Data!
+  ): UserProgress_KeyOutput! @fdc_generated(from: "UserProgress", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update a single `Word` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `Word`.
+  """
+  word_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: Word_Data!
+  ): Word_KeyOutput! @fdc_generated(from: "Word", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update a single `WordList` into the table, based on the primary key. Returns the key of the newly inserted or existing updated `WordList`.
+  """
+  wordList_upsert(
+    """
+    Data object to insert or update if it already exists.
+    """
+    data: WordList_Data!
+  ): WordList_KeyOutput! @fdc_generated(from: "WordList", purpose: UPSERT_SINGLE)
+  """
+  ✨ Insert or update `ListItem` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `ListItem`.
+  """
+  listItem_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [ListItem_Data!]!
+  ): [ListItem_KeyOutput!]! @fdc_generated(from: "ListItem", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Insert or update `User` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `User`.
+  """
+  user_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [User_Data!]!
+  ): [User_KeyOutput!]! @fdc_generated(from: "User", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Insert or update `UserProgress` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `UserProgress`.
+  """
+  userProgress_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [UserProgress_Data!]!
+  ): [UserProgress_KeyOutput!]! @fdc_generated(from: "UserProgress", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Insert or update `Word` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `Word`.
+  """
+  word_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [Word_Data!]!
+  ): [Word_KeyOutput!]! @fdc_generated(from: "Word", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Insert or update `WordList` objects into the table, based on the primary key. Returns the key of the newly inserted or existing updated `WordList`.
+  """
+  wordList_upsertMany(
+    """
+    List of data objects to insert or update if it already exists.
+    """
+    data: [WordList_Data!]!
+  ): [WordList_KeyOutput!]! @fdc_generated(from: "WordList", purpose: UPSERT_MULTIPLE)
+  """
+  ✨ Update a single `ListItem` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `ListItem` or `null` if not found.
+  """
+  listItem_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: ListItem_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: ListItem_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: ListItem_Data!
+  ): ListItem_KeyOutput @fdc_generated(from: "ListItem", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update a single `User` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `User` or `null` if not found.
+  """
+  user_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: User_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: User_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: User_Data!
+  ): User_KeyOutput @fdc_generated(from: "User", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update a single `UserProgress` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `UserProgress` or `null` if not found.
+  """
+  userProgress_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: UserProgress_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: UserProgress_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: UserProgress_Data!
+  ): UserProgress_KeyOutput @fdc_generated(from: "UserProgress", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update a single `Word` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `Word` or `null` if not found.
+  """
+  word_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Word_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Word_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: Word_Data!
+  ): Word_KeyOutput @fdc_generated(from: "Word", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update a single `WordList` based on `id`, `key` or `first`, setting columns specified in `data`. Returns the key of the updated `WordList` or `null` if not found.
+  """
+  wordList_update(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: WordList_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: WordList_FirstRow
+
+    """
+    Data object containing fields to be updated.
+    """
+    data: WordList_Data!
+  ): WordList_KeyOutput @fdc_generated(from: "WordList", purpose: UPDATE_SINGLE)
+  """
+  ✨ Update `ListItem` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  listItem_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: ListItem_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: ListItem_Data!
+  ): Int! @fdc_generated(from: "ListItem", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Update `User` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  user_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: User_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: User_Data!
+  ): Int! @fdc_generated(from: "User", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Update `UserProgress` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  userProgress_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: UserProgress_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: UserProgress_Data!
+  ): Int! @fdc_generated(from: "UserProgress", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Update `Word` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  word_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: Word_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: Word_Data!
+  ): Int! @fdc_generated(from: "Word", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Update `WordList` objects matching `where` conditions (or `all`, if true) according to `data`. Returns the number of rows updated.
+  """
+  wordList_updateMany(
+    """
+    Filter condition to specify which rows to update.
+    """
+    where: WordList_Filter
+
+    """
+    Set to true to update all rows.
+    """
+    all: Boolean = false
+
+    """
+    Data object containing fields to update.
+    """
+    data: WordList_Data!
+  ): Int! @fdc_generated(from: "WordList", purpose: UPDATE_MULTIPLE)
+  """
+  ✨ Delete a single `ListItem` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  listItem_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: ListItem_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: ListItem_FirstRow
+  ): ListItem_KeyOutput @fdc_generated(from: "ListItem", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete a single `User` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  user_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: User_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: User_FirstRow
+  ): User_KeyOutput @fdc_generated(from: "User", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete a single `UserProgress` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  userProgress_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: UserProgress_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: UserProgress_FirstRow
+  ): UserProgress_KeyOutput @fdc_generated(from: "UserProgress", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete a single `Word` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  word_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Word_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Word_FirstRow
+  ): Word_KeyOutput @fdc_generated(from: "Word", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete a single `WordList` based on `id`, `key` or `first` and return its key (or `null` if not found).
+  """
+  wordList_delete(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: WordList_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: WordList_FirstRow
+  ): WordList_KeyOutput @fdc_generated(from: "WordList", purpose: DELETE_SINGLE)
+  """
+  ✨ Delete `ListItem` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  listItem_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: ListItem_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "ListItem", purpose: DELETE_MULTIPLE)
+  """
+  ✨ Delete `User` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  user_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: User_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "User", purpose: DELETE_MULTIPLE)
+  """
+  ✨ Delete `UserProgress` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  userProgress_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: UserProgress_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "UserProgress", purpose: DELETE_MULTIPLE)
+  """
+  ✨ Delete `Word` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  word_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: Word_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "Word", purpose: DELETE_MULTIPLE)
+  """
+  ✨ Delete `WordList` objects matching `where` conditions (or `all`, if true). Returns the number of rows deleted.
+  """
+  wordList_deleteMany(
+    """
+    Filter condition to specify which rows to delete.
+    """
+    where: WordList_Filter
+
+    """
+    Set to true to delete all rows.
+    """
+    all: Boolean = false
+  ): Int! @fdc_generated(from: "WordList", purpose: DELETE_MULTIPLE)
+}

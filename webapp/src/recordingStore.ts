@@ -41,3 +41,34 @@ export function deleteRecording(name?: string) {
     // Already gone: nothing to do.
   }
 }
+
+// ---- Backup: read and write recordings as base64 text ----
+
+/** Names of all saved recordings. */
+export function listRecordings(): string[] {
+  try {
+    return recordingsDir()
+      .list()
+      .filter((e): e is File => e instanceof File)
+      .map((f) => f.name);
+  } catch {
+    return [];
+  }
+}
+
+export async function readRecording(name: string): Promise<{ data: string; type: string } | null> {
+  try {
+    const f = new File(recordingsDir(), name);
+    if (!f.exists) return null;
+    return { data: await f.base64(), type: 'audio/mp4' };
+  } catch {
+    return null;
+  }
+}
+
+export async function writeRecording(name: string, data: string, _type?: string): Promise<void> {
+  const f = new File(recordingsDir(), name);
+  if (f.exists) f.delete();
+  f.create();
+  await f.write(data, { encoding: 'base64' });
+}

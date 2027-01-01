@@ -1,0 +1,1261 @@
+"""
+✨ `ListItem_KeyOutput` returns the primary key fields of table type `ListItem`.
+
+It has the same format as `ListItem_Key`, but is only used as mutation return value.
+"""
+scalar ListItem_KeyOutput
+"""
+✨ `User_KeyOutput` returns the primary key fields of table type `User`.
+
+It has the same format as `User_Key`, but is only used as mutation return value.
+"""
+scalar User_KeyOutput
+"""
+✨ `UserProgress_KeyOutput` returns the primary key fields of table type `UserProgress`.
+
+It has the same format as `UserProgress_Key`, but is only used as mutation return value.
+"""
+scalar UserProgress_KeyOutput
+"""
+✨ `Word_KeyOutput` returns the primary key fields of table type `Word`.
+
+It has the same format as `Word_Key`, but is only used as mutation return value.
+"""
+scalar Word_KeyOutput
+"""
+✨ `WordList_KeyOutput` returns the primary key fields of table type `WordList`.
+
+It has the same format as `WordList_Key`, but is only used as mutation return value.
+"""
+scalar WordList_KeyOutput
+"""
+✨ Generated data input type for table 'ListItem'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input ListItem_Data {
+  """
+  ✨ Generated from Field `ListItem`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `ListItem`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `ListItem`.`listId` of type `UUID!`
+  """
+  listId: UUID
+  """
+  ✨ `_expr` server value variant of `listId` (✨ Generated from Field `ListItem`.`listId` of type `UUID!`)
+  """
+  listId_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `ListItem`.`wordId` of type `UUID!`
+  """
+  wordId: UUID
+  """
+  ✨ `_expr` server value variant of `wordId` (✨ Generated from Field `ListItem`.`wordId` of type `UUID!`)
+  """
+  wordId_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `ListItem`.`list` of type `WordList!`
+  """
+  list: WordList_Key @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `ListItem`.`word` of type `Word!`
+  """
+  word: Word_Key @fdc_forbiddenInVariables
+}
+"""
+✨ Generated filter input type for table 'ListItem'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input ListItem_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [ListItem_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: ListItem_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [ListItem_Filter!]
+  """
+  ✨ Generated from Field `ListItem`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `ListItem`.`listId` of type `UUID!`
+  """
+  listId: UUID_Filter
+  """
+  ✨ Generated from Field `ListItem`.`wordId` of type `UUID!`
+  """
+  wordId: UUID_Filter
+  """
+  ✨ Generated from Field `ListItem`.`list` of type `WordList!`
+  """
+  list: WordList_Filter
+  """
+  ✨ Generated from Field `ListItem`.`word` of type `Word!`
+  """
+  word: Word_Filter
+}
+"""
+✨ Generated first-row input type for table 'ListItem'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input ListItem_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [ListItem_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: ListItem_Filter
+}
+"""
+✨ Generated having input type for table 'ListItem'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input ListItem_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [ListItem_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: ListItem_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [ListItem_Having!]
+  """
+  ✨ Generated from Field `ListItem`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `ListItem`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `ListItem`.`listId_count` of type `Int!`
+  """
+  listId_count: Int_Filter
+  """
+  ✨ Generated from Field `ListItem`.`wordId_count` of type `Int!`
+  """
+  wordId_count: Int_Filter
+}
+"""
+✨ Generated key input type for table 'ListItem'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input ListItem_Key {
+  """
+  ✨ Generated from Field `ListItem`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `ListItem`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+}
+"""
+✨ Generated list filter input type for table 'ListItem'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input ListItem_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: ListItem_Filter
+}
+"""
+✨ Generated order input type for table 'ListItem'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input ListItem_Order {
+  """
+  ✨ Generated from Field `ListItem`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `ListItem`.`listId` of type `UUID!`
+  """
+  listId: OrderDirection
+  """
+  ✨ Generated from Field `ListItem`.`wordId` of type `UUID!`
+  """
+  wordId: OrderDirection
+  """
+  ✨ Generated from Field `ListItem`.`list` of type `WordList!`
+  """
+  list: WordList_Order
+  """
+  ✨ Generated from Field `ListItem`.`word` of type `Word!`
+  """
+  word: Word_Order
+  """
+  ✨ Generated from Field `ListItem`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `ListItem`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `ListItem`.`listId_count` of type `Int!`
+  """
+  listId_count: OrderDirection
+  """
+  ✨ Generated from Field `ListItem`.`wordId_count` of type `Int!`
+  """
+  wordId_count: OrderDirection
+}
+"""
+✨ Generated data input type for table 'User'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input User_Data {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `User`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `User`.`avatarUrl` of type `String`
+  """
+  avatarUrl: String
+  """
+  ✨ `_expr` server value variant of `avatarUrl` (✨ Generated from Field `User`.`avatarUrl` of type `String`)
+  """
+  avatarUrl_expr: String_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `User`.`displayName` of type `String`
+  """
+  displayName: String
+  """
+  ✨ `_expr` server value variant of `displayName` (✨ Generated from Field `User`.`displayName` of type `String`)
+  """
+  displayName_expr: String_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `User`.`email` of type `String!`
+  """
+  email: String
+  """
+  ✨ `_expr` server value variant of `email` (✨ Generated from Field `User`.`email` of type `String!`)
+  """
+  email_expr: String_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `User`.`role` of type `String!`
+  """
+  role: String
+  """
+  ✨ `_expr` server value variant of `role` (✨ Generated from Field `User`.`role` of type `String!`)
+  """
+  role_expr: String_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `User`.`userProgresses_on_user` of type `[UserProgress!]!`
+  """
+  userProgresses_on_user: [UserProgress_Data!]
+  """
+  ✨ Generated from Field `User`.`words_on_creator` of type `[Word!]!`
+  """
+  words_on_creator: [Word_Data!]
+  """
+  ✨ Generated from Field `User`.`wordLists_on_creator` of type `[WordList!]!`
+  """
+  wordLists_on_creator: [WordList_Data!]
+}
+"""
+✨ Generated filter input type for table 'User'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input User_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [User_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: User_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [User_Filter!]
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `User`.`avatarUrl` of type `String`
+  """
+  avatarUrl: String_Filter
+  """
+  ✨ Generated from Field `User`.`displayName` of type `String`
+  """
+  displayName: String_Filter
+  """
+  ✨ Generated from Field `User`.`email` of type `String!`
+  """
+  email: String_Filter
+  """
+  ✨ Generated from Field `User`.`role` of type `String!`
+  """
+  role: String_Filter
+  """
+  ✨ Generated from Field `User`.`userProgresses_on_user` of type `[UserProgress!]!`
+  """
+  userProgresses_on_user: UserProgress_ListFilter
+  """
+  ✨ Generated from Field `User`.`words_on_creator` of type `[Word!]!`
+  """
+  words_on_creator: Word_ListFilter
+  """
+  ✨ Generated from Field `User`.`wordLists_on_creator` of type `[WordList!]!`
+  """
+  wordLists_on_creator: WordList_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'User'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input User_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [User_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: User_Filter
+}
+"""
+✨ Generated having input type for table 'User'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input User_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [User_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: User_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [User_Having!]
+  """
+  ✨ Generated from Field `User`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`avatarUrl_count` of type `Int!`
+  """
+  avatarUrl_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`displayName_count` of type `Int!`
+  """
+  displayName_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`email_count` of type `Int!`
+  """
+  email_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`role_count` of type `Int!`
+  """
+  role_count: Int_Filter
+}
+"""
+✨ Generated key input type for table 'User'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input User_Key {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `User`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+}
+"""
+✨ Generated list filter input type for table 'User'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input User_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: User_Filter
+}
+"""
+✨ Generated order input type for table 'User'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input User_Order {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `User`.`avatarUrl` of type `String`
+  """
+  avatarUrl: OrderDirection
+  """
+  ✨ Generated from Field `User`.`displayName` of type `String`
+  """
+  displayName: OrderDirection
+  """
+  ✨ Generated from Field `User`.`email` of type `String!`
+  """
+  email: OrderDirection
+  """
+  ✨ Generated from Field `User`.`role` of type `String!`
+  """
+  role: OrderDirection
+  """
+  ✨ Generated from Field `User`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`avatarUrl_count` of type `Int!`
+  """
+  avatarUrl_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`displayName_count` of type `Int!`
+  """
+  displayName_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`email_count` of type `Int!`
+  """
+  email_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`role_count` of type `Int!`
+  """
+  role_count: OrderDirection
+}
+"""
+✨ Generated data input type for table 'UserProgress'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input UserProgress_Data {
+  """
+  ✨ Generated from Field `UserProgress`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `UserProgress`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `UserProgress`.`userId` of type `UUID!`
+  """
+  userId: UUID
+  """
+  ✨ `_expr` server value variant of `userId` (✨ Generated from Field `UserProgress`.`userId` of type `UUID!`)
+  """
+  userId_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `UserProgress`.`wordId` of type `UUID!`
+  """
+  wordId: UUID
+  """
+  ✨ `_expr` server value variant of `wordId` (✨ Generated from Field `UserProgress`.`wordId` of type `UUID!`)
+  """
+  wordId_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `UserProgress`.`user` of type `User!`
+  """
+  user: User_Key @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `UserProgress`.`word` of type `Word!`
+  """
+  word: Word_Key @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `UserProgress`.`lastReviewedAt` of type `Timestamp`
+  """
+  lastReviewedAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `lastReviewedAt` (✨ Generated from Field `UserProgress`.`lastReviewedAt` of type `Timestamp`)
+  """
+  lastReviewedAt_expr: Timestamp_Expr @fdc_forbiddenInVariables
+  """
+  ✨ `_time` server value variant of `lastReviewedAt` (✨ Generated from Field `UserProgress`.`lastReviewedAt` of type `Timestamp`)
+  """
+  lastReviewedAt_time: Timestamp_Relative @fdc_forbiddenInVariables
+  """
+  ✨ `_update` server value variant of `lastReviewedAt` (✨ Generated from Field `UserProgress`.`lastReviewedAt` of type `Timestamp`)
+  """
+  lastReviewedAt_update: [Timestamp_Update!] @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `UserProgress`.`masteryScore` of type `Int!`
+  """
+  masteryScore: Int
+  """
+  ✨ `_expr` server value variant of `masteryScore` (✨ Generated from Field `UserProgress`.`masteryScore` of type `Int!`)
+  """
+  masteryScore_expr: Int_Expr @fdc_forbiddenInVariables
+  """
+  ✨ `_update` server value variant of `masteryScore` (✨ Generated from Field `UserProgress`.`masteryScore` of type `Int!`)
+  """
+  masteryScore_update: [Int_Update!] @fdc_forbiddenInVariables
+}
+"""
+✨ Generated filter input type for table 'UserProgress'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input UserProgress_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [UserProgress_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: UserProgress_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [UserProgress_Filter!]
+  """
+  ✨ Generated from Field `UserProgress`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`userId` of type `UUID!`
+  """
+  userId: UUID_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`wordId` of type `UUID!`
+  """
+  wordId: UUID_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`user` of type `User!`
+  """
+  user: User_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`word` of type `Word!`
+  """
+  word: Word_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`lastReviewedAt` of type `Timestamp`
+  """
+  lastReviewedAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`masteryScore` of type `Int!`
+  """
+  masteryScore: Int_Filter
+}
+"""
+✨ Generated first-row input type for table 'UserProgress'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input UserProgress_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [UserProgress_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: UserProgress_Filter
+}
+"""
+✨ Generated having input type for table 'UserProgress'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input UserProgress_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [UserProgress_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: UserProgress_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [UserProgress_Having!]
+  """
+  ✨ Generated from Field `UserProgress`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`lastReviewedAt_count` of type `Int!`
+  """
+  lastReviewedAt_count: Int_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`masteryScore_count` of type `Int!`
+  """
+  masteryScore_count: Int_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`userId_count` of type `Int!`
+  """
+  userId_count: Int_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`wordId_count` of type `Int!`
+  """
+  wordId_count: Int_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`masteryScore_sum` of type `Int`
+  """
+  masteryScore_sum: Int_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`masteryScore_avg` of type `Float`
+  """
+  masteryScore_avg: Float_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`lastReviewedAt_min` of type `Timestamp`
+  """
+  lastReviewedAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`masteryScore_min` of type `Int`
+  """
+  masteryScore_min: Int_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`lastReviewedAt_max` of type `Timestamp`
+  """
+  lastReviewedAt_max: Timestamp_Filter
+  """
+  ✨ Generated from Field `UserProgress`.`masteryScore_max` of type `Int`
+  """
+  masteryScore_max: Int_Filter
+}
+"""
+✨ Generated key input type for table 'UserProgress'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input UserProgress_Key {
+  """
+  ✨ Generated from Field `UserProgress`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `UserProgress`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+}
+"""
+✨ Generated list filter input type for table 'UserProgress'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input UserProgress_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: UserProgress_Filter
+}
+"""
+✨ Generated order input type for table 'UserProgress'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input UserProgress_Order {
+  """
+  ✨ Generated from Field `UserProgress`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`userId` of type `UUID!`
+  """
+  userId: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`wordId` of type `UUID!`
+  """
+  wordId: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`user` of type `User!`
+  """
+  user: User_Order
+  """
+  ✨ Generated from Field `UserProgress`.`word` of type `Word!`
+  """
+  word: Word_Order
+  """
+  ✨ Generated from Field `UserProgress`.`lastReviewedAt` of type `Timestamp`
+  """
+  lastReviewedAt: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`masteryScore` of type `Int!`
+  """
+  masteryScore: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`lastReviewedAt_count` of type `Int!`
+  """
+  lastReviewedAt_count: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`masteryScore_count` of type `Int!`
+  """
+  masteryScore_count: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`userId_count` of type `Int!`
+  """
+  userId_count: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`wordId_count` of type `Int!`
+  """
+  wordId_count: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`masteryScore_sum` of type `Int`
+  """
+  masteryScore_sum: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`masteryScore_avg` of type `Float`
+  """
+  masteryScore_avg: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`lastReviewedAt_min` of type `Timestamp`
+  """
+  lastReviewedAt_min: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`masteryScore_min` of type `Int`
+  """
+  masteryScore_min: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`lastReviewedAt_max` of type `Timestamp`
+  """
+  lastReviewedAt_max: OrderDirection
+  """
+  ✨ Generated from Field `UserProgress`.`masteryScore_max` of type `Int`
+  """
+  masteryScore_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'Word'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input Word_Data {
+  """
+  ✨ Generated from Field `Word`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Word`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Word`.`creatorId` of type `UUID!`
+  """
+  creatorId: UUID
+  """
+  ✨ `_expr` server value variant of `creatorId` (✨ Generated from Field `Word`.`creatorId` of type `UUID!`)
+  """
+  creatorId_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Word`.`creator` of type `User!`
+  """
+  creator: User_Key @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Word`.`englishText` of type `String!`
+  """
+  englishText: String
+  """
+  ✨ `_expr` server value variant of `englishText` (✨ Generated from Field `Word`.`englishText` of type `String!`)
+  """
+  englishText_expr: String_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Word`.`exampleSentence` of type `String`
+  """
+  exampleSentence: String
+  """
+  ✨ `_expr` server value variant of `exampleSentence` (✨ Generated from Field `Word`.`exampleSentence` of type `String`)
+  """
+  exampleSentence_expr: String_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Word`.`germanText` of type `String!`
+  """
+  germanText: String
+  """
+  ✨ `_expr` server value variant of `germanText` (✨ Generated from Field `Word`.`germanText` of type `String!`)
+  """
+  germanText_expr: String_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Word`.`pronunciationAudioUrl` of type `String`
+  """
+  pronunciationAudioUrl: String
+  """
+  ✨ `_expr` server value variant of `pronunciationAudioUrl` (✨ Generated from Field `Word`.`pronunciationAudioUrl` of type `String`)
+  """
+  pronunciationAudioUrl_expr: String_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `Word`.`listItems_on_word` of type `[ListItem!]!`
+  """
+  listItems_on_word: [ListItem_Data!]
+  """
+  ✨ Generated from Field `Word`.`userProgresses_on_word` of type `[UserProgress!]!`
+  """
+  userProgresses_on_word: [UserProgress_Data!]
+}
+"""
+✨ Generated filter input type for table 'Word'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Word_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [Word_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: Word_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [Word_Filter!]
+  """
+  ✨ Generated from Field `Word`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `Word`.`creatorId` of type `UUID!`
+  """
+  creatorId: UUID_Filter
+  """
+  ✨ Generated from Field `Word`.`creator` of type `User!`
+  """
+  creator: User_Filter
+  """
+  ✨ Generated from Field `Word`.`englishText` of type `String!`
+  """
+  englishText: String_Filter
+  """
+  ✨ Generated from Field `Word`.`exampleSentence` of type `String`
+  """
+  exampleSentence: String_Filter
+  """
+  ✨ Generated from Field `Word`.`germanText` of type `String!`
+  """
+  germanText: String_Filter
+  """
+  ✨ Generated from Field `Word`.`pronunciationAudioUrl` of type `String`
+  """
+  pronunciationAudioUrl: String_Filter
+  """
+  ✨ Generated from Field `Word`.`listItems_on_word` of type `[ListItem!]!`
+  """
+  listItems_on_word: ListItem_ListFilter
+  """
+  ✨ Generated from Field `Word`.`userProgresses_on_word` of type `[UserProgress!]!`
+  """
+  userProgresses_on_word: UserProgress_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'Word'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input Word_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [Word_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: Word_Filter
+}
+"""
+✨ Generated having input type for table 'Word'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Word_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [Word_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: Word_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [Word_Having!]
+  """
+  ✨ Generated from Field `Word`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `Word`.`creatorId_count` of type `Int!`
+  """
+  creatorId_count: Int_Filter
+  """
+  ✨ Generated from Field `Word`.`englishText_count` of type `Int!`
+  """
+  englishText_count: Int_Filter
+  """
+  ✨ Generated from Field `Word`.`exampleSentence_count` of type `Int!`
+  """
+  exampleSentence_count: Int_Filter
+  """
+  ✨ Generated from Field `Word`.`germanText_count` of type `Int!`
+  """
+  germanText_count: Int_Filter
+  """
+  ✨ Generated from Field `Word`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `Word`.`pronunciationAudioUrl_count` of type `Int!`
+  """
+  pronunciationAudioUrl_count: Int_Filter
+}
+"""
+✨ Generated key input type for table 'Word'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input Word_Key {
+  """
+  ✨ Generated from Field `Word`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Word`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+}
+"""
+✨ Generated list filter input type for table 'Word'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input Word_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: Word_Filter
+}
+"""
+✨ Generated order input type for table 'Word'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input Word_Order {
+  """
+  ✨ Generated from Field `Word`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `Word`.`creatorId` of type `UUID!`
+  """
+  creatorId: OrderDirection
+  """
+  ✨ Generated from Field `Word`.`creator` of type `User!`
+  """
+  creator: User_Order
+  """
+  ✨ Generated from Field `Word`.`englishText` of type `String!`
+  """
+  englishText: OrderDirection
+  """
+  ✨ Generated from Field `Word`.`exampleSentence` of type `String`
+  """
+  exampleSentence: OrderDirection
+  """
+  ✨ Generated from Field `Word`.`germanText` of type `String!`
+  """
+  germanText: OrderDirection
+  """
+  ✨ Generated from Field `Word`.`pronunciationAudioUrl` of type `String`
+  """
+  pronunciationAudioUrl: OrderDirection
+  """
+  ✨ Generated from Field `Word`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `Word`.`creatorId_count` of type `Int!`
+  """
+  creatorId_count: OrderDirection
+  """
+  ✨ Generated from Field `Word`.`englishText_count` of type `Int!`
+  """
+  englishText_count: OrderDirection
+  """
+  ✨ Generated from Field `Word`.`exampleSentence_count` of type `Int!`
+  """
+  exampleSentence_count: OrderDirection
+  """
+  ✨ Generated from Field `Word`.`germanText_count` of type `Int!`
+  """
+  germanText_count: OrderDirection
+  """
+  ✨ Generated from Field `Word`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `Word`.`pronunciationAudioUrl_count` of type `Int!`
+  """
+  pronunciationAudioUrl_count: OrderDirection
+}
+"""
+✨ Generated data input type for table 'WordList'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input WordList_Data {
+  """
+  ✨ Generated from Field `WordList`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `WordList`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `WordList`.`creatorId` of type `UUID!`
+  """
+  creatorId: UUID
+  """
+  ✨ `_expr` server value variant of `creatorId` (✨ Generated from Field `WordList`.`creatorId` of type `UUID!`)
+  """
+  creatorId_expr: UUID_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `WordList`.`creator` of type `User!`
+  """
+  creator: User_Key @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `WordList`.`description` of type `String`
+  """
+  description: String
+  """
+  ✨ `_expr` server value variant of `description` (✨ Generated from Field `WordList`.`description` of type `String`)
+  """
+  description_expr: String_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `WordList`.`isPublic` of type `Boolean!`
+  """
+  isPublic: Boolean
+  """
+  ✨ `_expr` server value variant of `isPublic` (✨ Generated from Field `WordList`.`isPublic` of type `Boolean!`)
+  """
+  isPublic_expr: Boolean_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `WordList`.`title` of type `String!`
+  """
+  title: String
+  """
+  ✨ `_expr` server value variant of `title` (✨ Generated from Field `WordList`.`title` of type `String!`)
+  """
+  title_expr: String_Expr @fdc_forbiddenInVariables
+  """
+  ✨ Generated from Field `WordList`.`listItems_on_list` of type `[ListItem!]!`
+  """
+  listItems_on_list: [ListItem_Data!]
+}
+"""
+✨ Generated filter input type for table 'WordList'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input WordList_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [WordList_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: WordList_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [WordList_Filter!]
+  """
+  ✨ Generated from Field `WordList`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `WordList`.`creatorId` of type `UUID!`
+  """
+  creatorId: UUID_Filter
+  """
+  ✨ Generated from Field `WordList`.`creator` of type `User!`
+  """
+  creator: User_Filter
+  """
+  ✨ Generated from Field `WordList`.`description` of type `String`
+  """
+  description: String_Filter
+  """
+  ✨ Generated from Field `WordList`.`isPublic` of type `Boolean!`
+  """
+  isPublic: Boolean_Filter
+  """
+  ✨ Generated from Field `WordList`.`title` of type `String!`
+  """
+  title: String_Filter
+  """
+  ✨ Generated from Field `WordList`.`listItems_on_list` of type `[ListItem!]!`
+  """
+  listItems_on_list: ListItem_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'WordList'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input WordList_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [WordList_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: WordList_Filter
+}
+"""
+✨ Generated having input type for table 'WordList'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input WordList_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [WordList_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: WordList_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [WordList_Having!]
+  """
+  ✨ Generated from Field `WordList`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `WordList`.`creatorId_count` of type `Int!`
+  """
+  creatorId_count: Int_Filter
+  """
+  ✨ Generated from Field `WordList`.`description_count` of type `Int!`
+  """
+  description_count: Int_Filter
+  """
+  ✨ Generated from Field `WordList`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `WordList`.`isPublic_count` of type `Int!`
+  """
+  isPublic_count: Int_Filter
+  """
+  ✨ Generated from Field `WordList`.`title_count` of type `Int!`
+  """
+  title_count: Int_Filter
+}
+"""
+✨ Generated key input type for table 'WordList'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input WordList_Key {
+  """
+  ✨ Generated from Field `WordList`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `WordList`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr @fdc_forbiddenInVariables
+}
+"""
+✨ Generated list filter input type for table 'WordList'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input WordList_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: WordList_Filter
+}
+"""
+✨ Generated order input type for table 'WordList'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input WordList_Order {
+  """
+  ✨ Generated from Field `WordList`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `WordList`.`creatorId` of type `UUID!`
+  """
+  creatorId: OrderDirection
+  """
+  ✨ Generated from Field `WordList`.`creator` of type `User!`
+  """
+  creator: User_Order
+  """
+  ✨ Generated from Field `WordList`.`description` of type `String`
+  """
+  description: OrderDirection
+  """
+  ✨ Generated from Field `WordList`.`isPublic` of type `Boolean!`
+  """
+  isPublic: OrderDirection
+  """
+  ✨ Generated from Field `WordList`.`title` of type `String!`
+  """
+  title: OrderDirection
+  """
+  ✨ Generated from Field `WordList`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `WordList`.`creatorId_count` of type `Int!`
+  """
+  creatorId_count: OrderDirection
+  """
+  ✨ Generated from Field `WordList`.`description_count` of type `Int!`
+  """
+  description_count: OrderDirection
+  """
+  ✨ Generated from Field `WordList`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `WordList`.`isPublic_count` of type `Int!`
+  """
+  isPublic_count: OrderDirection
+  """
+  ✨ Generated from Field `WordList`.`title_count` of type `Int!`
+  """
+  title_count: OrderDirection
+}

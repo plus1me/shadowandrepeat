@@ -8,6 +8,7 @@ import { fullForm, Word } from './scheduler';
 // (recordingStore.ts), the browser's own database on the web (recordingStore.web.ts).
 import { recordingExists, recordingUri } from './recordingStore';
 export { deleteRecording, initRecordings, keepRecording, recordingExists, recordingUri } from './recordingStore';
+export { listRecordings, readRecording, writeRecording } from './recordingStore';
 
 // MARK: Playback
 //

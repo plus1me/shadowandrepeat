@@ -1,0 +1,12 @@
+I0101 20:00:10.363114   51289 load.go:31] Reloading schema and connectors...
+I0101 20:00:10.435355   51289 control.go:113] [projects/emulator/locations/emulator/services/shadowandrepeat ae28] UpdateResources(): done
+Main schema: sources: schema/schema.gql [505B] 
+Connector "example": sources: example/queries.gql [2092B] 
+I0101 20:00:10.464540   51289 codegen.go:102] [connector "example" kotlinSdk] Generating sources into "/Users/nk/Downloads/shadowandrepeat/webapp/android/app/src/main/kotlin/com/google/firebase/dataconnect/generated"
+I0101 20:00:10.472174   51289 collector.go:107] schema extensions wrote into "/Users/nk/Downloads/shadowandrepeat/dataconnect/.dataconnect/schema"
+Generated sources: main/query.gql [6311B] main/mutation.gql [16995B] prelude.gql [94538B] main/implicit.gql [2729B] main/input.gql [37481B] main/relation.gql [17743B] 
+I0101 20:00:10.473314   51289 collector.go:107] connector "example" kotlinSdk wrote into "/Users/nk/Downloads/shadowandrepeat/webapp/android/app/src/main/kotlin/com/google/firebase/dataconnect/generated"
+Generated sources: ExampleConnector.kt [11005B] CreateUserDataMutation.kt [1470B] GetMyDataQuery.kt [2817B] ExampleConnectorKeys.kt [1457B] README.md [7367B] DeleteUserDataMutation.kt [1475B] ListAllDataQuery.kt [2860B] UpdateUserDataMutation.kt [1433B] ExampleConnectorEnums.kt [281B] 
+I0101 20:00:10.473337   51289 load.go:109] Finished reloading
+I0101 20:00:10.485182   51289 dev.go:103] Listening on address (HTTP + gRPC): 127.0.0.1:50001
+I0101 20:00:10.954860   51289 engine.go:228] [projects/emulator/locations/emulator/services/shadowandrepeat ae28] ExecuteGraphqlRead query IntrospectionQuery: succeeded. 

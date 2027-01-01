@@ -1,0 +1,67 @@
+mutation CreateDemoData @transaction {
+  user_insertMany(data: [
+    {
+      id: "00000000-0000-0000-0000-000000000001",
+      email: "alice@example.com",
+      role: "admin",
+      displayName: "Alice"
+    },
+    {
+      id: "00000000-0000-0000-0000-000000000002",
+      email: "bob@example.com",
+      role: "user",
+      displayName: "Bob"
+    }
+  ])
+  word_insertMany(data: [
+    {
+      id: "10000000-0000-0000-0000-000000000001",
+      germanText: "Apfel",
+      englishText: "Apple",
+      creatorId: "00000000-0000-0000-0000-000000000001"
+    },
+    {
+      id: "10000000-0000-0000-0000-000000000002",
+      germanText: "Baum",
+      englishText: "Tree",
+      creatorId: "00000000-0000-0000-0000-000000000001"
+    },
+    {
+      id: "10000000-0000-0000-0000-000000000003",
+      germanText: "Haus",
+      englishText: "House",
+      creatorId: "00000000-0000-0000-0000-000000000002"
+    }
+  ])
+  wordList_insertMany(data: [
+    {
+      id: "20000000-0000-0000-0000-000000000001",
+      title: "Beginner Words",
+      isPublic: true,
+      creatorId: "00000000-0000-0000-0000-000000000001"
+    },
+    {
+      id: "20000000-0000-0000-0000-000000000002",
+      title: "Advanced Words",
+      isPublic: false,
+      creatorId: "00000000-0000-0000-0000-000000000002"
+    }
+  ])
+  listItem_insertMany(data: [
+    { listId: "20000000-0000-0000-0000-000000000001", wordId: "10000000-0000-0000-0000-000000000001" },
+    { listId: "20000000-0000-0000-0000-000000000001", wordId: "10000000-0000-0000-0000-000000000002" },
+    { listId: "20000000-0000-0000-0000-000000000002", wordId: "10000000-0000-0000-0000-000000000003" }
+  ])
+  userProgress_insertMany(data: [
+    {
+      userId: "00000000-0000-0000-0000-000000000002",
+      wordId: "10000000-0000-0000-0000-000000000001",
+      masteryScore: 85
+    },
+    {
+      userId: "00000000-0000-0000-0000-000000000002",
+      wordId: "10000000-0000-0000-0000-000000000002",
+      masteryScore: 40
+    }
+  ])
+}

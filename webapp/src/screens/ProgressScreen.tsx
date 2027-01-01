@@ -3,14 +3,21 @@ import { useState } from 'react';
 import { LayoutChangeEvent, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Path, Text as SvgText } from 'react-native-svg';
 import { ArticleChip, SectionLabel, StatTile } from '../components';
+import { Alert } from '../dialogs';
+import { Group, Row } from '../Grouped';
+import { hasOwnSentence } from '../audio';
 import { DAY, fullForm, INTERVALS, isNew, recall, relative, TARGET_RECALL, Word } from '../scheduler';
 import { useStore } from '../store';
 import { C } from '../theme';
 
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
 const DE_WEEKDAY = new Intl.DateTimeFormat('de-DE', { weekday: 'short' });
 
 export default function ProgressScreen() {
-  const { words, now: getNow } = useStore();
+  const { words, now: getNow, exportBackup, importBackup } = useStore();
+  const [busy, setBusy] = useState<'export' | 'import' | null>(null);
+  const recordingCount = words.filter(hasOwnSentence).length;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const now = getNow();
@@ -133,6 +140,59 @@ export default function ProgressScreen() {
           ))}
         </View>
       </View>
+
+      <Group title="Backup">
+        <Row
+          label={busy === 'export' ? 'Preparing backup…' : 'Download backup'}
+          value={`${plural(words.length, 'word')} · ${plural(recordingCount, 'recording')}`}
+          trailing={<Ionicons name="download-outline" size={18} color={C.blue} />}
+          onPress={async () => {
+            if (busy) return;
+            setBusy('export');
+            try {
+              await exportBackup();
+            } catch (e) {
+              Alert.alert('Backup failed', e instanceof Error ? e.message : 'Please try again.');
+            } finally {
+              setBusy(null);
+            }
+          }}
+        />
+        <Row
+          last
+          label={busy === 'import' ? 'Restoring…' : 'Restore from backup'}
+          trailing={<Ionicons name="cloud-upload-outline" size={18} color={C.blue} />}
+          onPress={() => {
+            if (busy) return;
+            Alert.alert(
+              'Restore from backup?',
+              'This replaces all words, lists, progress and recordings on this device with the ones in the backup file.',
+              [
+                { text: 'Cancel', style: 'cancel' },
+                {
+                  text: 'Choose file',
+                  style: 'destructive',
+                  onPress: async () => {
+                    setBusy('import');
+                    try {
+                      const r = await importBackup();
+                      if (r) Alert.alert('Backup restored', `${plural(r.words, 'word')} and ${plural(r.recordings, 'recording')} are now on this device.`);
+                    } catch (e) {
+                      Alert.alert("Couldn't restore", e instanceof Error ? e.message : 'Please try again.');
+                    } finally {
+                      setBusy(null);
+                    }
+                  },
+                },
+              ],
+            );
+          }}
+        />
+      </Group>
+      <Text style={st.backupNote}>
+        Move everything to another phone or browser: download a backup here, then open the app there and choose
+        Restore from backup.
+      </Text>
     </ScrollView>
   );
 }
@@ -239,6 +299,7 @@ function ForgettingCurve({ word, now }: { word: Word; now: number }) {
 }
 
 const st = StyleSheet.create({
+  backupNote: { fontSize: 13, color: C.muted, paddingHorizontal: 16, marginTop: -10, lineHeight: 18 },
   content: { padding: 24, paddingTop: 16, gap: 20 },
   title: { fontSize: 32, fontWeight: '800', color: C.ink },
   sub: { fontSize: 15, color: C.muted, lineHeight: 21 },

@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { configurePlayback, deleteRecording, initRecordings } from './audio';
+import { buildBackup, parseBackup, restoreRecordings } from './backup';
+import { pickBackupFile, saveBackupFile } from './backupFile';
 import { onReminderTapped, scheduleRoutineReminders } from './notifications';
 import { dayKey, defaultRoutine, ReminderTime, RoutineState, SessionKey } from './routine';
 import { applyGrade, applyPractice, Grade, introduce, isNew, reset, Word } from './scheduler';
@@ -59,6 +61,10 @@ interface Store {
   skipAhead: (ms: number) => void;
   resetClock: () => void;
   resetAll: () => void;
+  /** Saves everything (words, lists, progress, routine, recordings) as one backup file. */
+  exportBackup: () => Promise<{ words: number; recordings: number }>;
+  /** Lets the user pick a backup file and replaces everything with it. Null if they cancel. */
+  importBackup: () => Promise<{ words: number; recordings: number } | null>;
 }
 
 const StoreContext = createContext<Store | null>(null);
@@ -102,12 +108,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     initRecordings()
       .then(() => AsyncStorage.getItem(STORAGE_KEY))
       .then((raw) => {
-        if (!raw) return;
-        const saved = JSON.parse(raw) as Partial<Saved>;
-        setWords(merge(saved.words, saved.deletedIds));
-        setDeletedIds(saved.deletedIds ?? []);
-        setClockOffset(saved.clockOffset ?? 0);
-        if (saved.routine) setRoutine({ ...defaultRoutine(), ...saved.routine });
+        if (raw) applySaved(JSON.parse(raw) as Partial<Saved>);
       })
       .catch(() => {})
       .finally(() => setReady(true));
@@ -138,6 +139,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [ready, routine.remindersOn, timesKey]);
 
   const now = useCallback(() => Date.now() + clockOffset, [clockOffset]);
+
+  function applySaved(saved: Partial<Saved>) {
+    setWords(merge(saved.words, saved.deletedIds));
+    setDeletedIds(saved.deletedIds ?? []);
+    setClockOffset(saved.clockOffset ?? 0);
+    setRoutine(saved.routine ? { ...defaultRoutine(), ...saved.routine } : defaultRoutine());
+  }
 
   const update = useCallback((id: string, fn: (w: Word) => Word) => {
     setWords((ws) => ws.map((w) => (w.id === id ? fn(w) : w)));
@@ -237,6 +245,26 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       resetAll: () => {
         setWords((ws) => ws.map(reset));
         setClockOffset(0);
+      },
+      exportBackup: async () => {
+        const b = await buildBackup({ words, clockOffset, routine, deletedIds });
+        const date = new Date().toISOString().slice(0, 10);
+        await saveBackupFile(`shadowandrepeat-backup-${date}.json`, b.text);
+        return { words: b.words, recordings: b.recordings };
+      },
+      importBackup: async () => {
+        const text = await pickBackupFile();
+        if (text == null) return null;
+        const b = parseBackup(text);
+        const recordings = await restoreRecordings(b);
+        const routineData = b.data.routine as RoutineState | undefined;
+        applySaved({ ...b.data, routine: routineData });
+        // Reminders are scheduled per device: turn them on again here if the backup had them on.
+        if (routineData?.remindersOn) {
+          const ok = await scheduleRoutineReminders(true, { ...defaultRoutine().times, ...routineData.times });
+          if (!ok) setRoutine((r) => ({ ...r, remindersOn: false }));
+        }
+        return { words: b.data.words.length, recordings };
       },
     }),
     [ready, words, clockOffset, now, tab, update, routine, activeSession, deletedIds],

@@ -1,0 +1,33 @@
+type User @table {
+  email: String!
+  role: String!
+  displayName: String
+  avatarUrl: String
+}
+
+type Word @table {
+  germanText: String!
+  englishText: String!
+  exampleSentence: String
+  pronunciationAudioUrl: String
+  creator: User!
+}
+
+type WordList @table {
+  title: String!
+  description: String
+  isPublic: Boolean!
+  creator: User!
+}
+
+type ListItem @table {
+  list: WordList!
+  word: Word!
+}
+
+type UserProgress @table {
+  masteryScore: Int!
+  lastReviewedAt: Timestamp
+  user: User!
+  word: Word!
+}
