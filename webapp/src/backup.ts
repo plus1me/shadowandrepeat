@@ -1,4 +1,4 @@
-import { listRecordings, readRecording, writeRecording, deleteRecording } from './audio';
+import { listRecordings, readRecording, recordingExists, writeRecording } from './audio';
 import type { Word } from './scheduler';
 
 // One backup file holds everything: words, lists, progress, routine settings and recordings.
@@ -79,14 +79,12 @@ export function parseBackup(text: string): BackupFile {
   };
 }
 
-/** Replaces this device's recordings with the ones in the backup. */
-export async function restoreRecordings(b: BackupFile): Promise<number> {
-  const keep = new Set(Object.keys(b.recordings));
-  listRecordings()
-    .filter((n) => !keep.has(n))
-    .forEach((n) => deleteRecording(n));
+/** Adds the backup's recordings that this device doesn't have yet. Nothing is deleted. */
+export async function addRecordings(b: BackupFile, names: string[]): Promise<number> {
   let count = 0;
-  for (const [name, r] of Object.entries(b.recordings)) {
+  for (const name of names) {
+    const r = b.recordings[name];
+    if (!r || recordingExists(name)) continue;
     try {
       await writeRecording(name, r.data, r.type);
       count++;

@@ -2,7 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { applyLang, getLang, isLang, Lang } from './i18n';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { configurePlayback, deleteRecording, initRecordings } from './audio';
-import { buildBackup, parseBackup, restoreRecordings } from './backup';
+import { addRecordings, buildBackup, parseBackup } from './backup';
+import { mergeWords } from './backupMerge';
 import { pickBackupFile, saveBackupFile } from './backupFile';
 import { onReminderTapped, scheduleRoutineReminders } from './notifications';
 import { dayKey, defaultRoutine, ReminderTime, RoutineState, SessionKey } from './routine';
@@ -71,8 +72,8 @@ interface Store {
   /** Settings screen. */
   settingsOpen: boolean;
   openSettings: (open: boolean) => void;
-  /** Lets the user pick a backup file and replaces everything with it. Null if they cancel. */
-  importBackup: () => Promise<{ words: number; recordings: number } | null>;
+  /** Lets the user pick a backup file and adds its words and recordings to this device. Null if they cancel. */
+  importBackup: () => Promise<{ added: number; updated: number; recordings: number } | null>;
 }
 
 const StoreContext = createContext<Store | null>(null);
@@ -284,15 +285,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         const text = await pickBackupFile();
         if (text == null) return null;
         const b = parseBackup(text);
-        const recordings = await restoreRecordings(b);
-        const routineData = b.data.routine as RoutineState | undefined;
-        applySaved({ ...b.data, routine: routineData });
-        // Reminders are scheduled per device: turn them on again here if the backup had them on.
-        if (routineData?.remindersOn) {
-          const ok = await scheduleRoutineReminders(true, { ...defaultRoutine().times, ...routineData.times });
-          if (!ok) setRoutine((r) => ({ ...r, remindersOn: false }));
-        }
-        return { words: b.data.words.length, recordings };
+        // Add to what's here; this device's words, progress, routine and settings stay.
+        const m = mergeWords(words, deletedIds, b.data.words);
+        const recordings = await addRecordings(b, m.recordingsFromBackup);
+        setWords(m.words);
+        setDeletedIds(m.deletedIds);
+        return { added: m.added, updated: m.updated, recordings };
       },
     }),
     [ready, words, clockOffset, now, tab, update, routine, activeSession, deletedIds, lang, settingsOpen],

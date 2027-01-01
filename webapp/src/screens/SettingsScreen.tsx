@@ -42,28 +42,30 @@ function Settings({ onClose }: { onClose: () => void }) {
   const restore = () => {
     if (busy) return;
     Alert.alert(
-      t('Restore from backup?'),
-      t('This replaces all words, lists, progress and recordings on this device with the ones in the backup file.'),
+      t('Add words from a backup?'),
+      t('Words from the backup are added to your list. Nothing on this device is deleted. If you have a word in both, the copy with more progress is kept.'),
       [
         { text: t('Cancel'), style: 'cancel' },
         {
           text: t('Choose file'),
-          style: 'destructive',
           onPress: async () => {
             setBusy('import');
             try {
               const r = await importBackup();
               if (r) {
                 Alert.alert(
-                  t('Backup restored'),
-                  t('{words} and {recordings} are now on this device.', {
-                    words: tn(r.words, '{n} word', '{n} words'),
-                    recordings: tn(r.recordings, '{n} recording', '{n} recordings'),
-                  }),
+                  t('Backup added'),
+                  [
+                    tn(r.added, '{n} new word added.', '{n} new words added.'),
+                    r.updated ? tn(r.updated, '{n} word updated.', '{n} words updated.') : '',
+                    r.recordings ? tn(r.recordings, '{n} recording added.', '{n} recordings added.') : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' '),
                 );
               }
             } catch (e) {
-              Alert.alert(t("Couldn't restore"), e instanceof Error ? t(e.message) : t('Please try again.'));
+              Alert.alert(t("Couldn't add the backup"), e instanceof Error ? t(e.message) : t('Please try again.'));
             } finally {
               setBusy(null);
             }
@@ -114,13 +116,13 @@ function Settings({ onClose }: { onClose: () => void }) {
           />
           <Row
             last
-            label={busy === 'import' ? t('Restoring…') : t('Restore from backup')}
+            label={busy === 'import' ? t('Adding…') : t('Add from backup')}
             trailing={<Ionicons name="cloud-upload-outline" size={18} color={C.blue} />}
             onPress={restore}
           />
         </Group>
         <Text style={[st.note, { paddingHorizontal: 16, marginTop: -10 }]}>
-          {t('Move everything to another phone or browser: download a backup here, then open the app there and choose Restore from backup.')}
+          {t('Move your words to another phone or browser: download a backup here, then open the app there and choose Add from backup. Words already there are kept.')}
         </Text>
       </ScrollView>
     </View>
