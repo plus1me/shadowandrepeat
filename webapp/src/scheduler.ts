@@ -26,6 +26,49 @@ export const GRADES: Grade[] = ['again', 'hard', 'good', 'easy'];
 
 export type AnswerResult = 'correct' | 'wrongArticle' | 'wrongWord' | 'skipped';
 
+/** Where a sentence comes from: a series, film, podcast, song… */
+export interface WordSource {
+  /** "Dark (Netflix)", "Easy German podcast", … */
+  title?: string;
+  /** Season and episode as typed; "2-1", "2x1" or "s2e1" are shown as "S2 E1". */
+  episode?: string;
+  /** Moment in the episode, e.g. "12:30". */
+  time?: string;
+  /** Optional link to the episode or clip. */
+  url?: string;
+}
+
+/** "2-1", "2x01", "S02E01", "2.1" → "S2 E1". Anything else is kept as typed. */
+export function formatEpisode(e?: string): string {
+  const v = (e ?? '').trim();
+  const m = v.match(/^s?\s*(\d{1,3})\s*(?:[-x.\/:,e]|\s)\s*(?:e|ep\.?\s*)?(\d{1,4})$/i);
+  return m ? `S${+m[1]} E${+m[2]}` : v;
+}
+
+/** "12.30", "1230" → "12:30"; "1:02:03" stays. Anything else is kept as typed. */
+export function formatTime(t?: string): string {
+  const v = (t ?? '').trim().replace(/[.,]/g, ':');
+  if (/^\d{3,4}$/.test(v)) return `${v.slice(0, -2)}:${v.slice(-2)}`;
+  return v;
+}
+
+/** Tidies a source from the edit form; returns undefined when it is empty. */
+export function cleanSource(s?: WordSource): WordSource | undefined {
+  if (!s) return undefined;
+  const out: WordSource = {
+    title: s.title?.trim() || undefined,
+    episode: formatEpisode(s.episode) || undefined,
+    time: formatTime(s.time) || undefined,
+    url: s.url?.trim() || undefined,
+  };
+  if (out.url && !/^https?:\/\//i.test(out.url)) out.url = `https://${out.url}`;
+  return out.title || out.episode || out.time || out.url ? out : undefined;
+}
+
+/** "Dark (Netflix) · S2 E1 · 12:30" */
+export const sourceLine = (s?: WordSource) =>
+  s ? [s.title, formatEpisode(s.episode), formatTime(s.time)].filter(Boolean).join(' · ') : '';
+
 export interface Word {
   id: string;
   german: string;
@@ -49,6 +92,8 @@ export interface Word {
   /** File names of the user's own recordings (in the app's recordings folder). */
   wordAudio?: string;
   exampleAudio?: string;
+  /** Where the user heard the sentence, e.g. a Netflix series at a moment in an episode. */
+  source?: WordSource;
 
   // Spaced-repetition state (all times in ms since epoch)
   introducedAt?: number;

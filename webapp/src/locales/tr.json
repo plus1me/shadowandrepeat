@@ -304,5 +304,15 @@
   "Add from backup": "Yedekten ekle",
   "Add words from a backup?": "Yedekten kelime eklensin mi?",
   "Move your words to another phone or browser: download a backup here, then open the app there and choose Add from backup. Words already there are kept.": "Kelimelerini başka bir telefona ya da tarayıcıya taşı: burada yedeği indir, sonra orada uygulamayı açıp “Yedekten ekle”yi seç. Oradaki kelimeler korunur.",
-  "Couldn't add the backup": "Yedek eklenemedi"
+  "Couldn't add the backup": "Yedek eklenemedi",
+  "Open link": "Bağlantıyı aç",
+  "Heard in {source}. Open link": "{source} içinde duyuldu. Bağlantıyı aç",
+  "Heard in {source}": "{source} içinde duyuldu",
+  "Where I heard it": "Nerede duydum",
+  "Optional. For example a Netflix series, a film, a podcast or a song.": "İsteğe bağlı. Örneğin bir Netflix dizisi, film, podcast ya da şarkı.",
+  "Series, film or source": "Dizi, film ya da kaynak",
+  "Season-episode": "Sezon-bölüm",
+  "Time": "Dakika",
+  "Link (optional)": "Bağlantı (isteğe bağlı)",
+  "Shown as:": "Görünümü:"
 }

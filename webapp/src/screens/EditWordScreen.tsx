@@ -6,7 +6,7 @@ import { initialWindowMetrics, SafeAreaProvider, useSafeAreaInsets } from 'react
 import { deleteRecording, stopPlayback } from '../audio';
 import { Ionicons } from '@expo/vector-icons';
 import { PrimaryButton } from '../components';
-import { ALL_ARTICLES, Article, fullForm, isInListen, isNew, reset, Word } from '../scheduler';
+import { ALL_ARTICLES, Article, cleanSource, fullForm, isInListen, isNew, reset, sourceLine, Word, WordSource } from '../scheduler';
 import { originalOf, useStore } from '../store';
 import { ARTICLE_STYLE, C } from '../theme';
 import { VoiceRecorder } from '../VoiceRecorder';
@@ -69,6 +69,8 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
   const original = originalOf(word.id);
 
   const set = <K extends keyof Word>(key: K, value: Word[K]) => setDraft((d) => ({ ...d, [key]: value }));
+  const setSource = (key: keyof WordSource, value: string) =>
+    setDraft((d) => ({ ...d, source: { ...d.source, [key]: value } }));
 
   const setAudio = (key: 'wordAudio' | 'exampleAudio', name: string | undefined) => {
     const previous = draft[key];
@@ -114,6 +116,7 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
       exampleTranslation: draft.exampleTranslation.trim(),
       topic: draft.topic.trim() || 'Meine Wörter',
       tip: draft.tip?.trim() || undefined,
+      source: cleanSource(draft.source),
     });
     close();
   };
@@ -239,6 +242,45 @@ function EditWordForm({ word, isNewWord, onClose, requestCancel }: Props & { req
                 placeholder="Nouns ending in -ling are masculine."
                 multiline
               />
+            </Section>
+
+            <Section title={t('Where I heard it')}>
+              <Text style={st.switchHint}>{t('Optional. For example a Netflix series, a film, a podcast or a song.')}</Text>
+              <Field
+                label={t('Series, film or source')}
+                value={draft.source?.title ?? ''}
+                onChange={(v) => setSource('title', v)}
+                placeholder="Dark (Netflix)"
+              />
+              <View style={{ flexDirection: 'row', gap: 12 }}>
+                <View style={{ flex: 1 }}>
+                  <Field
+                    label={t('Season-episode')}
+                    value={draft.source?.episode ?? ''}
+                    onChange={(v) => setSource('episode', v)}
+                    placeholder="2-1"
+                  />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Field
+                    label={t('Time')}
+                    value={draft.source?.time ?? ''}
+                    onChange={(v) => setSource('time', v)}
+                    placeholder="12:30"
+                  />
+                </View>
+              </View>
+              <Field
+                label={t('Link (optional)')}
+                value={draft.source?.url ?? ''}
+                onChange={(v) => setSource('url', v)}
+                placeholder="https://www.netflix.com/watch/…"
+              />
+              {!!sourceLine(cleanSource(draft.source)) && (
+                <Text style={st.switchHint}>
+                  {t('Shown as:')} {sourceLine(cleanSource(draft.source))}
+                </Text>
+              )}
             </Section>
 
             <Section title={t('Sentence recording')}>

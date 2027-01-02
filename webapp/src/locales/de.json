@@ -304,5 +304,15 @@
   "Add from backup": "Aus Backup hinzufügen",
   "Add words from a backup?": "Wörter aus einem Backup hinzufügen?",
   "Move your words to another phone or browser: download a backup here, then open the app there and choose Add from backup. Words already there are kept.": "Übertrage deine Wörter auf ein anderes Handy oder einen anderen Browser: Lade hier ein Backup herunter, öffne dort die App und wähle „Aus Backup hinzufügen“. Vorhandene Wörter bleiben erhalten.",
-  "Couldn't add the backup": "Backup konnte nicht hinzugefügt werden"
+  "Couldn't add the backup": "Backup konnte nicht hinzugefügt werden",
+  "Open link": "Link öffnen",
+  "Heard in {source}. Open link": "Gehört in {source}. Link öffnen",
+  "Heard in {source}": "Gehört in {source}",
+  "Where I heard it": "Wo ich es gehört habe",
+  "Optional. For example a Netflix series, a film, a podcast or a song.": "Optional. Zum Beispiel eine Netflix-Serie, ein Film, ein Podcast oder ein Lied.",
+  "Series, film or source": "Serie, Film oder Quelle",
+  "Season-episode": "Staffel-Folge",
+  "Time": "Zeit",
+  "Link (optional)": "Link (optional)",
+  "Shown as:": "Angezeigt als:"
 }

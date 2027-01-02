@@ -45,7 +45,7 @@ export default function WordsScreen() {
         if (filter === 'picked' && !isLearnable(w)) return false;
         if (filter === 'learning' && isNew(w)) return false;
         if (!q) return true;
-        return [w.german, w.english, w.example, w.topic].some((f) => f.toLowerCase().includes(q));
+        return [w.german, w.english, w.example, w.topic, w.source?.title ?? ''].some((f) => f.toLowerCase().includes(q));
       })
       .sort((a, b) => a.order - b.order);
   }, [words, query, filter]);

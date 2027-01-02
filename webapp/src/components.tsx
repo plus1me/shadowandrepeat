@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { t } from './i18n';
 import { ReactNode } from 'react';
-import { Image, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { Image, Linking, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { hasOwnSentence, saySentence } from './audio';
-import { Article, articleLabel, formatInterval, genderLabel, INTERVALS, Word } from './scheduler';
+import { Article, articleLabel, formatInterval, genderLabel, INTERVALS, sourceLine, Word } from './scheduler';
 import { ARTICLE_STYLE, C } from './theme';
 
 /** The Shadow & Repeat mark (gold S ▸ R). `size` is its height. */
@@ -108,6 +108,37 @@ export function SentencePlayer({ word }: { word: Word }) {
         </View>
         <Text style={s.voiceLabel}>{own ? t('your voice') : hasSentence ? t('system voice') : t('word')}</Text>
       </View>
+      <SourceTag word={word} />
+    </View>
+  );
+}
+
+/** "🎬 Dark (Netflix) · S2 E1 · 12:30": where the sentence was heard. Tap to open the link, if there is one. */
+export function SourceTag({ word }: { word: Word }) {
+  const line = sourceLine(word.source);
+  const url = word.source?.url;
+  if (!line && !url) return null;
+  const body = (
+    <>
+      <Ionicons name="film-outline" size={15} color={C.blue} />
+      <Text style={s.sourceText} numberOfLines={2}>
+        {line || t('Open link')}
+      </Text>
+      {!!url && <Ionicons name="open-outline" size={14} color={C.muted} />}
+    </>
+  );
+  return url ? (
+    <Pressable
+      accessibilityRole="link"
+      accessibilityLabel={t('Heard in {source}. Open link', { source: line || url })}
+      onPress={() => Linking.openURL(url).catch(() => {})}
+      style={({ pressed }) => [s.source, pressed && { opacity: 0.7 }]}
+    >
+      {body}
+    </Pressable>
+  ) : (
+    <View style={s.source} accessibilityLabel={t('Heard in {source}', { source: line })}>
+      {body}
     </View>
   );
 }
@@ -170,6 +201,8 @@ export function ProgressBar({ value, total, label }: { value: number; total: num
 }
 
 const s = StyleSheet.create({
+  source: { flexDirection: 'row', alignItems: 'center', gap: 7, alignSelf: 'flex-start', paddingVertical: 4 },
+  sourceText: { fontSize: 13, color: C.muted, flexShrink: 1 },
   footnote: { fontSize: 13, color: C.muted },
   sub: { fontSize: 15, color: C.muted, lineHeight: 21 },
   body: { fontSize: 16, color: C.ink, lineHeight: 22 },

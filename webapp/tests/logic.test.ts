@@ -39,4 +39,9 @@ ok(R.routineWords(starred).length === 1, 'routine uses remember list');
   const progressed = S.applyGrade('good', learned, learned.dueDate!);
   ok(mergeWords([...seed.slice(0, 1), progressed, ...seed.slice(2)], [], backup).words.find((x) => x.id === seed[1].id)!.reviewCount === progressed.reviewCount, 'merge keeps local progress when it is ahead');
 }
+// Where a sentence was heard
+ok(S.formatEpisode('2-1') === 'S2 E1' && S.formatEpisode('S02E01') === 'S2 E1' && S.formatEpisode('2x01') === 'S2 E1' && S.formatEpisode('Folge 3') === 'Folge 3', 'episode formatting');
+ok(S.formatTime('12.30') === '12:30' && S.formatTime('1230') === '12:30' && S.formatTime('1:02:03') === '1:02:03', 'time formatting');
+ok(S.sourceLine(S.cleanSource({ title: ' Dark (Netflix) ', episode: '2-1', time: '12.30' })) === 'Dark (Netflix) · S2 E1 · 12:30', 'source line');
+ok(S.cleanSource({ title: ' ', episode: '', time: '' }) === undefined && S.cleanSource({ url: 'netflix.com/watch/1' })!.url === 'https://netflix.com/watch/1', 'empty source is dropped, links get https');
 console.log(`${n} checks passed`);

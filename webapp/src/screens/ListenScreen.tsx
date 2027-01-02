@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { initialWindowMetrics, SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { listenTo, stopPlayback } from '../audio';
+import { SourceTag } from '../components';
 import { articlePrefix, fullForm, isInListen, Word } from '../scheduler';
 import { useStore } from '../store';
 import { ARTICLE_STYLE, C } from '../theme';
@@ -133,6 +134,9 @@ function Player({ onClose }: { onClose: () => void }) {
               </View>
             )}
             <Text style={st.voice}>{own ? t('Your voice') : current.example ? t('System voice') : t('Word only · no sentence yet')}</Text>
+            <View style={{ alignSelf: 'center' }}>
+              <SourceTag word={current} />
+            </View>
           </View>
         ) : (
           <View style={[st.card, { alignItems: 'center' }]}>
