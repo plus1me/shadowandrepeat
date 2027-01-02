@@ -3,7 +3,7 @@ import { t, tn } from '../i18n';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { saySentence } from '../audio';
-import { Logo, PrimaryButton, SentencePlayer } from '../components';
+import { fitSize, Logo, PrimaryButton, SentencePlayer } from '../components';
 import {
   Article, articleLabel, articlePrefix, ARTICLES, formatInterval, Grade, isDue, isNew, outcome, pluralLine, recall,
   relative, Word,
@@ -131,7 +131,7 @@ export default function ReviewScreen() {
               <View style={st.slot}>
                 <Text style={st.slotText}>___</Text>
               </View>
-              <Text style={st.bigWord} numberOfLines={1} adjustsFontSizeToFit>
+              <Text style={[st.bigWord, { fontSize: fitSize(word.german, 52, 9) }]} numberOfLines={1} adjustsFontSizeToFit>
                 {word.german}
               </Text>
               <Text style={st.english}>{word.english}</Text>
@@ -156,7 +156,7 @@ export default function ReviewScreen() {
             </View>
             <View style={st.card}>
               <View style={{ alignItems: 'center', gap: 8 }}>
-                <Text style={st.answer} numberOfLines={1} adjustsFontSizeToFit>
+                <Text style={[st.answer, { fontSize: fitSize(articlePrefix(word) + word.german, 44, 11) }]} numberOfLines={1} adjustsFontSizeToFit>
                   <Text style={{ color: ARTICLE_STYLE[word.article].color }}>{articlePrefix(word)}</Text>
                   {word.german}
                 </Text>

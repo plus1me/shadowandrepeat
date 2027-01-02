@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { initialWindowMetrics, SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { listenTo, stopPlayback } from '../audio';
-import { SourceTag } from '../components';
+import { fitSize, SourceTag } from '../components';
 import { articlePrefix, fullForm, isInListen, Word } from '../scheduler';
 import { useStore } from '../store';
 import { ARTICLE_STYLE, C } from '../theme';
@@ -122,7 +122,7 @@ function Player({ onClose }: { onClose: () => void }) {
             <Text style={st.counter}>
               {t('{i} of {n}', { i: index + 1, n: queue.length })}
             </Text>
-            <Text style={st.word} numberOfLines={1} adjustsFontSizeToFit>
+            <Text style={[st.word, { fontSize: fitSize(articlePrefix(current) + current.german, 40, 12) }]} numberOfLines={1} adjustsFontSizeToFit>
               <Text style={{ color: ARTICLE_STYLE[current.article].color }}>{articlePrefix(current)}</Text>
               {current.german}
             </Text>

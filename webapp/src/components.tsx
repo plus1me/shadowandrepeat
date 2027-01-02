@@ -6,6 +6,14 @@ import { hasOwnSentence, saySentence } from './audio';
 import { Article, articleLabel, formatInterval, genderLabel, INTERVALS, sourceLine, Word } from './scheduler';
 import { ARTICLE_STYLE, C } from './theme';
 
+/**
+ * Font size for a big word so long words (Schmetterling, Sehenswürdigkeit) fit on one line.
+ * `fits` is how many characters fit at the base size. (adjustsFontSizeToFit only works on phones, not on the web.)
+ */
+export function fitSize(text: string, base: number, fits: number): number {
+  return text.length <= fits ? base : Math.max(Math.round((base * fits) / text.length), Math.round(base * 0.5));
+}
+
 /** The Shadow & Repeat mark (gold S ▸ R). `size` is its height. */
 export function Logo({ size = 28 }: { size?: number }) {
   return (

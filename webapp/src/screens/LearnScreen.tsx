@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { t, tn } from '../i18n';
 import {
-  ArticleChip, Card, Logo, PrimaryButton, ProgressBar, ScheduleTimeline, SectionLabel, SentencePlayer, TipBox,
+  ArticleChip, Card, fitSize, Logo, PrimaryButton, ProgressBar, ScheduleTimeline, SectionLabel, SentencePlayer, TipBox,
 } from '../components';
 import { isLearnable, isNew, pluralLine, articlePrefix } from '../scheduler';
 import { useStore } from '../store';
@@ -46,7 +46,7 @@ export default function LearnScreen() {
         <Card>
           <ArticleChip article={word.article} showGender />
           <View style={{ gap: 6 }}>
-            <Text style={st.german} numberOfLines={1} adjustsFontSizeToFit>
+            <Text style={[st.german, { fontSize: fitSize(articlePrefix(word) + word.german, 38, 13) }]} numberOfLines={1} adjustsFontSizeToFit>
               <Text style={{ color: ARTICLE_STYLE[word.article].color }}>{articlePrefix(word)}</Text>
               {word.german}
             </Text>

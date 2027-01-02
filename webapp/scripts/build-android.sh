@@ -62,6 +62,8 @@ npm install
 
 say "Updating the Android project from app.json (name, package, permissions, signing)"
 CI=1 npx expo prebuild --platform android --clean --no-install
+# prebuild --clean removes local.properties; tell Gradle where the Android SDK is.
+echo "sdk.dir=$ANDROID_HOME" > android/local.properties
 
 say "Building the app bundle (takes a few minutes the first time)"
 (cd android && ./gradlew bundleRelease)
