@@ -61,6 +61,23 @@ For TestFlight / App Store: **Product → Archive**, then **Distribute App**.
 3. Release APK: `npm run build:android`. For Google Play, make an app bundle in Android Studio:
    **Build → Generate Signed App Bundle / APK** (create your own upload key; never commit it).
 
+
+## Google Play (Android App Bundle)
+
+```bash
+npm run android:bundle
+```
+
+This creates `shadowandrepeat-<version>-<versionCode>.aab` on your Desktop. Upload it in
+Play Console → Test and release → create a release.
+
+- Needs Android Studio installed (for Java and the Android SDK).
+- The first run creates your **upload key** at `~/.shadowandrepeat/upload-key.jks` and stores its
+  password in `~/.gradle/gradle.properties`. Both stay outside this project and out of git.
+  **Back them up**: every future update must be signed with the same key.
+- Package name: `com.shadowandrepeat.app` (permanent once uploaded).
+- Before each new upload, raise `expo.android.versionCode` in `app.json` (1, 2, 3, …).
+
 ## Changing the app
 
 - **Screens, words, logic** (`src/`, `App.tsx`): just rebuild; no native changes needed.

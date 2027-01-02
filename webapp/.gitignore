@@ -47,3 +47,7 @@ android/local.properties
 
 # tooling
 .claude/
+
+# Google Play upload key and bundles: never commit these
+*.jks
+*.aab

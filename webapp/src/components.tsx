@@ -1,25 +1,24 @@
 import { Ionicons } from '@expo/vector-icons';
 import { t } from './i18n';
 import { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import Svg, { Circle } from 'react-native-svg';
+import { Image, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { hasOwnSentence, saySentence } from './audio';
 import { Article, articleLabel, formatInterval, genderLabel, INTERVALS, Word } from './scheduler';
 import { ARTICLE_STYLE, C } from './theme';
 
+/** The Shadow & Repeat mark (gold S ▸ R). `size` is its height. */
 export function Logo({ size = 28 }: { size?: number }) {
-  const petals: [number, number][] = [
-    [14, 6.5], [21.1, 11.7], [18.4, 20.1], [9.6, 20.1], [6.9, 11.7],
-  ];
   return (
-    <Svg width={size} height={size} viewBox="0 0 28 28" accessibilityElementsHidden importantForAccessibility="no">
-      {petals.map(([x, y]) => (
-        <Circle key={`${x}-${y}`} cx={x} cy={y} r={4.6} fill={C.blue} />
-      ))}
-      <Circle cx={14} cy={14} r={3.2} fill={C.yellow} />
-    </Svg>
+    <Image
+      source={require('../assets/logo-mark.png')}
+      style={{ height: size, width: size * LOGO_RATIO }}
+      resizeMode="contain"
+      accessibilityElementsHidden
+      importantForAccessibility="no"
+    />
   );
 }
+const LOGO_RATIO = 420 / 256;
 
 export function SectionLabel({ children }: { children: string }) {
   return <Text style={s.sectionLabel}>{children.toUpperCase()}</Text>;

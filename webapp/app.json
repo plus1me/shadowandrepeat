@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Vergissmeinnicht",
+    "name": "Shadow & Repeat",
     "slug": "vergissmeinnicht",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -12,13 +12,17 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#0B1220",
+        "backgroundColor": "#000000",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.nochmal.vergissmeinnicht"
+      "package": "com.shadowandrepeat.app",
+      "versionCode": 2,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -34,9 +38,19 @@
     },
     "plugins": [
       [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 240,
+          "resizeMode": "contain",
+          "backgroundColor": "#0B1220"
+        }
+      ],
+      [
         "expo-audio",
         {
-          "microphonePermission": "Vergissmeinnicht uses the microphone so you can record your own pronunciation of words and example sentences."
+          "microphonePermission": "Shadow & Repeat uses the microphone so you can record your own pronunciation of example sentences.",
+          "enableBackgroundPlayback": false
         }
       ],
       [
@@ -44,7 +58,8 @@
         {
           "color": "#F5B83D"
         }
-      ]
+      ],
+      "./plugins/withUploadSigning"
     ]
   }
 }
